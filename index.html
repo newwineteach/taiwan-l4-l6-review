@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>今日臺灣 L4–L6 期末考四階段複習</title>
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --surface: #ffffff;
+      --surface-alt: #f0ece3;
+      --border: #e2dcd0;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --primary: #0f766e;
+      --primary-light: #ccfbf1;
+      --primary-dark: #115e59;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --success: #16a34a;
+      --success-light: #dcfce7;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+      --font-sans: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+      --font-kai: "BiauKai", "DFKai-SB", "標楷體", "Kaiti TC", "STKaiti", serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    body.projector-mode {
+      font-size: 19px;
+    }
+    body.projector-mode .q-prompt,
+    body.projector-mode .reading-text,
+    body.projector-mode .cloze-sentence {
+      font-size: 1.2rem;
+    }
+
+    /* Header & Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-badge {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Stage Tabs */
+    .stage-nav {
+      max-width: 1120px;
+      margin: 18px auto 0;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 760px) {
+      .stage-nav { grid-template-columns: repeat(2, 1fr); }
+    }
+    .stage-tab {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .stage-tab:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .stage-tab.active {
+      border-color: var(--primary);
+      background: #f0fdfa;
+      box-shadow: var(--shadow);
+    }
+    .stage-tab-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .stage-tab.active .stage-tab-top {
+      color: var(--primary-dark);
+    }
+    .stage-tab-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+    }
+    .stage-tab.active .pill {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 18px auto 60px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-success {
+      background: var(--success-light);
+      border-color: #86efac;
+      color: #166534;
+    }
+    .btn-danger {
+      background: var(--danger-light);
+      border-color: #fca5a5;
+      color: #991b1b;
+    }
+    .btn-star {
+      background: #fff;
+      border-color: var(--border);
+      color: var(--text-muted);
+    }
+    .btn-star.starred {
+      background: var(--accent-light);
+      border-color: #fcd34d;
+      color: #b45309;
+    }
+    .btn-sm { padding: 5px 10px; font-size: 0.82rem; }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .filter-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Stage 1: Hanzi Writing */
+    .hanzi-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 16px;
+    }
+    .word-list {
+      max-height: 580px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-right: 4px;
+    }
+    @media (max-width: 860px) {
+      .hanzi-layout { grid-template-columns: 1fr; }
+      .word-list {
+        max-height: none;
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 6px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .word-item {
+        flex: 0 0 auto;
+        min-width: 145px;
+      }
+    }
+    .word-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .word-item:hover { background: var(--surface-alt); }
+    .word-item.active {
+      border-color: var(--primary);
+      background: #f0fdfa;
+      font-weight: 700;
+    }
+    .word-item-status {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.85rem;
+    }
+    .lesson-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+    }
+    .lesson-tag.l4 { background: #dbeafe; color: #1e40af; }
+    .lesson-tag.l5 { background: #fce7f3; color: #9d174d; }
+    .lesson-tag.l6 { background: #fef3c7; color: #92400e; }
+
+    .pinyin-display {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      letter-spacing: 0.5px;
+      margin: 6px 0;
+    }
+    .canvas-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .char-box {
+      position: relative;
+      width: clamp(112px, 28vw, 150px);
+      height: clamp(112px, 28vw, 150px);
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      background: #fff;
+      overflow: hidden;
+      touch-action: none;
+    }
+    .char-box svg.grid-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .char-box .ghost-char {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-kai);
+      font-size: clamp(82px, 21vw, 112px);
+      color: rgba(15, 118, 110, 0.22);
+      pointer-events: none;
+      user-select: none;
+      line-height: 1;
+    }
+    .char-box canvas {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+    }
+
+    .answer-reveal-box {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      display: none;
+    }
+    .answer-reveal-box.show { display: block; }
+    .big-hanzi {
+      font-family: var(--font-kai);
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      letter-spacing: 6px;
+    }
+
+    /* Stage 2: Cloze */
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 14px;
+      background: var(--surface-alt);
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+    .bank-chip {
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .bank-chip:hover { border-color: var(--primary); color: var(--primary); }
+    .bank-chip.used { opacity: 0.45; }
+
+    .cloze-item {
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .cloze-item.correct { border-color: #86efac; background: #f0fdf4; }
+    .cloze-item.wrong { border-color: #fca5a5; background: #fef2f2; }
+    .cloze-blank {
+      display: inline-block;
+      min-width: 100px;
+      padding: 2px 10px;
+      margin: 0 4px;
+      border-bottom: 2px solid var(--primary);
+      font-weight: 700;
+      color: var(--primary-dark);
+      text-align: center;
+      cursor: pointer;
+      background: #f8fafc;
+      border-radius: 4px 4px 0 0;
+    }
+    .cloze-blank.active-blank {
+      background: var(--primary-light);
+      outline: 2px solid var(--primary);
+    }
+
+    /* Stage 3 & 4: Grammar & Reading */
+    .pattern-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid var(--surface-alt);
+    }
+    .pattern-badge {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      padding: 4px 12px;
+      border-radius: 8px;
+    }
+    .q-block {
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 12px;
+      background: #fcfcfb;
+    }
+    .q-prompt {
+      font-weight: 700;
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+    textarea.answer-input, input.answer-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 16px;
+      resize: vertical;
+      background: #fff;
+    }
+    @media (max-width: 600px) {
+      .topbar { padding: 10px 12px; }
+      .brand h1 { font-size: 1rem; }
+      .stage-nav { padding: 0 12px; gap: 8px; }
+      .stage-tab { padding: 10px; }
+      .stage-tab-title { font-size: 0.92rem; }
+      .container { padding: 0 12px; }
+      .card { padding: 14px; }
+      .btn { min-height: 40px; }
+      .pinyin-display { font-size: 1.75rem; }
+    }
+    textarea.answer-input:focus, input.answer-input:focus {
+      outline: 2px solid var(--primary);
+      border-color: var(--primary);
+    }
+    .model-answer {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: #f0fdfa;
+      border-left: 4px solid var(--primary);
+      display: none;
+    }
+    .model-answer.show { display: block; }
+    .hl {
+      background: #fef08a;
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    .reading-text {
+      background: #faf8f5;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      padding: 16px 18px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-size: 1.02rem;
+      line-height: 1.85;
+    }
+
+    /* Modal for Difficult Questions Review */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border-radius: 16px;
+      max-width: 860px;
+      width: 100%;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">L4–L6 期末複習</span>
+        <h1>今日臺灣：飲茶文化・紅娘・台北交通</h1>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-star" id="btnOpenReview">
+          ⭐ 難題 / 錯題總覽 (<span id="reviewCount">0</span>)
+        </button>
+        <button class="btn" id="btnProjector">🖥️ 投影放大</button>
+        <button class="btn" id="btnReset">🔄 重置紀錄</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="stage-nav">
+    <button class="stage-tab active" data-stage="1">
+      <div class="stage-tab-top">
+        <span>第一階段</span>
+        <span class="pill" id="stat-s1">0 / 45</span>
+      </div>
+      <div class="stage-tab-title">✍️ 漢字聽寫與手寫</div>
+    </button>
+    <button class="stage-tab" data-stage="2">
+      <div class="stage-tab-top">
+        <span>第二階段</span>
+        <span class="pill" id="stat-s2">0 / 18</span>
+      </div>
+      <div class="stage-tab-title">🧩 選詞填空練習</div>
+    </button>
+    <button class="stage-tab" data-stage="3">
+      <div class="stage-tab-top">
+        <span>第三階段</span>
+        <span class="pill" id="stat-s3">0 / 33</span>
+      </div>
+      <div class="stage-tab-title">💬 用文法回答問題</div>
+    </button>
+    <button class="stage-tab" data-stage="4">
+      <div class="stage-tab-top">
+        <span>第四階段</span>
+        <span class="pill" id="stat-s4">0 / 13</span>
+      </div>
+      <div class="stage-tab-title">📖 閱讀理解問答</div>
+    </button>
+  </nav>
+
+  <main class="container">
+    <!-- STAGE 1: HANZI -->
+    <section id="stage-1" class="stage-panel">
+      <div class="filter-bar">
+        <div class="filter-group" id="s1-filters">
+          <button class="filter-btn active" data-filter="all">全部 (45詞)</button>
+          <button class="filter-btn" data-filter="L4">第四課 (15)</button>
+          <button class="filter-btn" data-filter="L5">第五課 (15)</button>
+          <button class="filter-btn" data-filter="L6">第六課 (15)</button>
+          <button class="filter-btn" data-filter="starred">⭐ 只看難題</button>
+        </div>
+        <div style="font-size:0.88rem; color:var(--text-muted);">
+          提示：看著拼音在田字格手寫，再按「檢查答案」對照筆畫！
+        </div>
+      </div>
+
+      <div class="hanzi-layout">
+        <div class="card" style="padding:12px;">
+          <div style="font-weight:700; margin-bottom:8px; font-size:0.95rem;">生詞清單</div>
+          <div class="word-list" id="s1-word-list"></div>
+        </div>
+
+        <div class="card" id="s1-workspace">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <span class="lesson-tag" id="s1-lesson-tag">第四課</span>
+              <span style="margin-left:8px; color:var(--text-muted); font-size:0.9rem;" id="s1-counter">1 / 45</span>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-sm" id="s1-prev">⬅️ 上一詞</button>
+              <button class="btn btn-sm" id="s1-next">下一詞 ➡️</button>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-top:10px;">
+            <div class="pinyin-display" id="s1-pinyin">jīhū</div>
+            <button class="btn btn-sm" id="s1-speak">🔊 聽發音</button>
+            <button class="btn btn-sm" id="s1-toggle-hint">💡 語境提示</button>
+          </div>
+          <div id="s1-hint-box" class="hidden" style="color:var(--text-muted); font-size:0.95rem; margin-bottom:6px;"></div>
+
+          <div class="canvas-row" id="s1-canvases"></div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px;">
+            <button class="btn btn-sm" id="s1-clear">🧹 清除重寫</button>
+            <button class="btn btn-sm" id="s1-toggle-ghost">👁️ 描紅參考</button>
+            <button class="btn btn-primary" id="s1-check">✅ 檢查標準答案</button>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px;">
+            <input type="text" id="s1-type-input" class="answer-input" style="max-width:240px;" placeholder="也可用鍵盤輸入漢字核對…" />
+            <button class="btn btn-sm" id="s1-type-check">核對打字</button>
+            <span id="s1-type-result" style="font-weight:700; font-size:0.9rem;"></span>
+          </div>
+
+          <div class="answer-reveal-box" id="s1-answer-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+              <div>
+                <div style="font-size:0.85rem; color:var(--primary-dark); font-weight:700;">標準漢字</div>
+                <div class="big-hanzi" id="s1-answer-hanzi">幾乎</div>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-success btn-sm" id="s1-mark-ok">✅ 我寫對了</button>
+                <button class="btn btn-danger btn-sm" id="s1-mark-wrong">❌ 寫錯了（加難題）</button>
+                <button class="btn btn-star btn-sm" id="s1-star">⭐ 標記難題</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 2: CLOZE -->
+    <section id="stage-2" class="stage-panel hidden">
+      <div class="filter-bar">
+        <div class="filter-group" id="s2-filters">
+          <button class="filter-btn active" data-filter="L4">第四課：飲茶文化 (6題)</button>
+          <button class="filter-btn" data-filter="L5">第五課：婚姻觀念 (6題)</button>
+          <button class="filter-btn" data-filter="L6">第六課：台北交通 (6題)</button>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-primary btn-sm" id="s2-check-all">✅ 檢查本課全部答案</button>
+          <button class="btn btn-sm" id="s2-clear-all">🔄 重寫本課</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:700; margin-bottom:8px;">
+          詞庫（先點選題目中的空格，再點下方詞語填入）：
+        </div>
+        <div class="word-bank" id="s2-word-bank"></div>
+        <div id="s2-questions"></div>
+      </div>
+    </section>
+
+    <!-- STAGE 3: GRAMMAR -->
+    <section id="stage-3" class="stage-panel hidden">
+      <div class="filter-bar">
+        <div class="filter-group" id="s3-filters">
+          <button class="filter-btn active" data-filter="all">全部 (33題)</button>
+          <button class="filter-btn" data-filter="L4">第四課 (9題)</button>
+          <button class="filter-btn" data-filter="L5">第五課 (12題)</button>
+          <button class="filter-btn" data-filter="L6">第六課 (12題)</button>
+          <button class="filter-btn" data-filter="starred">⭐ 只看難題</button>
+        </div>
+      </div>
+      <div id="s3-container"></div>
+    </section>
+
+    <!-- STAGE 4: READING -->
+    <section id="stage-4" class="stage-panel hidden">
+      <div class="filter-bar">
+        <div class="filter-group" id="s4-filters">
+          <button class="filter-btn active" data-filter="L4">第四課：飲茶文化</button>
+          <button class="filter-btn" data-filter="L5">第五課：紅娘（婚姻觀念）</button>
+          <button class="filter-btn" data-filter="L6">第六課：台北交通</button>
+        </div>
+      </div>
+      <div id="s4-container"></div>
+    </section>
+  </main>
+
+  <!-- REVIEW MODAL -->
+  <div class="modal-backdrop" id="reviewModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 style="margin:0; font-size:1.15rem;">⭐ 課堂難題 / 錯題講評總覽</h2>
+        <button class="btn btn-sm" id="btnCloseReview">✕ 關閉</button>
+      </div>
+      <div class="modal-body" id="reviewModalBody"></div>
+    </div>
+  </div>
+
+<script>
+// ==================== DATA ====================
+const HANZI_WORDS = [
+  // L4
+  { id:"h1", lesson:"L4", word:"幾乎", pinyin:"jīhū", hint:"台灣＿＿每個家庭都必備茶具。" },
+  { id:"h2", lesson:"L4", word:"必備", pinyin:"bìbèi", hint:"茶是中國家庭＿＿的日常飲料。" },
+  { id:"h3", lesson:"L4", word:"講究", pinyin:"jiǎngjiù", hint:"懂得喝茶的人對茶具也十分＿＿。" },
+  { id:"h4", lesson:"L4", word:"享受", pinyin:"xiǎngshòu", hint:"喝茶不只是解渴，更是一種＿＿。" },
+  { id:"h5", lesson:"L4", word:"藝術", pinyin:"yìshù", hint:"泡茶和品茶被看作一種＿＿。" },
+  { id:"h6", lesson:"L4", word:"首先", pinyin:"shǒuxiān", hint:"泡一杯好茶，＿＿要選擇好茶葉。" },
+  { id:"h7", lesson:"L4", word:"選擇", pinyin:"xuǎnzé", hint:"＿＿茶葉是一門很大的學問。" },
+  { id:"h8", lesson:"L4", word:"學問", pinyin:"xuéwèn", hint:"從選茶到泡茶，裡面有很多＿＿。" },
+  { id:"h9", lesson:"L4", word:"五花八門", pinyin:"wǔhuā-bāmén", hint:"茶葉的種類＿＿，如紅茶、烏龍茶等。" },
+  { id:"h10", lesson:"L4", word:"絕不", pinyin:"juébù", hint:"真正愛喝茶的人＿＿用茶袋泡茶。" },
+  { id:"h11", lesson:"L4", word:"重視", pinyin:"zhòngshì", hint:"老一輩的人非常＿＿泡茶的方式和時間。" },
+  { id:"h12", lesson:"L4", word:"各式各樣", pinyin:"gèshì-gèyàng", hint:"茶藝館裡有＿＿的茶具。" },
+  { id:"h13", lesson:"L4", word:"實用", pinyin:"shíyòng", hint:"這套茶具不但好看，而且非常＿＿。" },
+  { id:"h14", lesson:"L4", word:"價值", pinyin:"jiàzhí", hint:"有些古董茶壺很有收藏＿＿。" },
+  { id:"h15", lesson:"L4", word:"古色古香", pinyin:"gǔsè-gǔxiāng", hint:"這家茶藝館的佈置＿＿，很適合品茶。" },
+
+  // L5
+  { id:"h16", lesson:"L5", word:"觀念", pinyin:"guānniàn", hint:"現代人的婚姻＿＿跟過去很不一樣。" },
+  { id:"h17", lesson:"L5", word:"不論", pinyin:"búlùn", hint:"＿＿多忙，他每天都練習寫漢字。" },
+  { id:"h18", lesson:"L5", word:"親戚", pinyin:"qīnqī", hint:"過年時，＿＿朋友常常問什麼時候結婚。" },
+  { id:"h19", lesson:"L5", word:"積極", pinyin:"jījí", hint:"父母會＿＿地幫忙介紹合適的對象。" },
+  { id:"h20", lesson:"L5", word:"尤其", pinyin:"yóuqí", hint:"我很喜歡台灣小吃，＿＿是珍珠奶茶。" },
+  { id:"h21", lesson:"L5", word:"到底", pinyin:"dàodǐ", hint:"雖然口號流行，但一般人＿＿還是比較傳統。" },
+  { id:"h22", lesson:"L5", word:"偏向", pinyin:"piānxiàng", hint:"社會風氣仍然比較＿＿傳統觀念。" },
+  { id:"h23", lesson:"L5", word:"接受", pinyin:"jiēshòu", hint:"以前的人不太能＿＿不打算結婚的單身女性。" },
+  { id:"h24", lesson:"L5", word:"保守", pinyin:"bǎoshǒu", hint:"舊式社會的婚姻觀念非常＿＿。" },
+  { id:"h25", lesson:"L5", word:"婚姻", pinyin:"hūnyīn", hint:"過去的＿＿多半由父母決定。" },
+  { id:"h26", lesson:"L5", word:"意見", pinyin:"yìjiàn", hint:"在舊時代，子女的＿＿常常不受重視。" },
+  { id:"h27", lesson:"L5", word:"彼此", pinyin:"bǐcǐ", hint:"結婚前如果＿＿缺少了解，容易造成問題。" },
+  { id:"h28", lesson:"L5", word:"悲劇", pinyin:"bēijù", hint:"婚前缺少交往，有時會造成婚姻＿＿。" },
+  { id:"h29", lesson:"L5", word:"因人而異", pinyin:"yīnrén'éryì", hint:"現代婚禮的方式＿＿，沒有一定。" },
+  { id:"h30", lesson:"L5", word:"舉行", pinyin:"jǔxíng", hint:"他們決定在飯店＿＿婚禮。" },
+
+  // L6
+  { id:"h31", lesson:"L6", word:"程度", pinyin:"chéngdù", hint:"為了提高中文＿＿，他每天都練習讀寫。" },
+  { id:"h32", lesson:"L6", word:"蛇行", pinyin:"shéxíng", hint:"台北街頭常看見機車在車陣中＿＿。" },
+  { id:"h33", lesson:"L6", word:"騎樓", pinyin:"qílóu", hint:"行人在＿＿下停放的機車和攤販中間慢行。" },
+  { id:"h34", lesson:"L6", word:"碰到", pinyin:"pèngdào", hint:"出門如果＿＿塞車，很容易遲到。" },
+  { id:"h35", lesson:"L6", word:"塞車", pinyin:"sāichē", hint:"上下班時間，主要道路常常＿＿。" },
+  { id:"h36", lesson:"L6", word:"甚至", pinyin:"shènzhì", hint:"公車客滿，＿＿連計程車也不見得叫得到。" },
+  { id:"h37", lesson:"L6", word:"不見得", pinyin:"bújiàndé", hint:"上下班時間開車＿＿比坐公車快。" },
+  { id:"h38", lesson:"L6", word:"增加", pinyin:"zēngjiā", hint:"人口和車輛＿＿得太快，讓交通更擠。" },
+  { id:"h39", lesson:"L6", word:"遵守", pinyin:"zūnshǒu", hint:"駕駛和行人都應該＿＿交通規則。" },
+  { id:"h40", lesson:"L6", word:"規則", pinyin:"guīzé", hint:"不遵守交通＿＿容易發生車禍。" },
+  { id:"h41", lesson:"L6", word:"駕駛", pinyin:"jiàshǐ", hint:"有些＿＿不讓行人，非常危險。" },
+  { id:"h42", lesson:"L6", word:"形容", pinyin:"xíngróng", hint:"人們用「馬路如虎口」來＿＿街頭的危險。" },
+  { id:"h43", lesson:"L6", word:"改善", pinyin:"gǎishàn", hint:"市民都很關心要如何＿＿台北的交通。" },
+  { id:"h44", lesson:"L6", word:"減少", pinyin:"jiǎnshǎo", hint:"大家希望能夠＿＿車禍的發生。" },
+  { id:"h45", lesson:"L6", word:"解決", pinyin:"jiějué", hint:"大家希望地下鐵能根本＿＿交通問題。" }
+];
+
+const CLOZE_SETS = {
+  L4: {
+    title: "第四課：飲茶文化",
+    bank: ["享受", "講究", "五花八門", "絕不", "古色古香", "學問", "必備", "重視"],
+    items: [
+      { id:"c4_1", before:"喝茶對中國人來說不只是解渴，而且是一種", after:"，一種藝術。", answer:"享受", explain:"課文重點：喝茶不只是解渴，而且是一種享受，一種藝術。" },
+      { id:"c4_2", before:"選擇茶葉是一門", after:"，從採收、製作到保存都不簡單。", answer:"學問", explain:"課文重點：選擇茶葉是一門學問。" },
+      { id:"c4_3", before:"市面上的茶葉種類", after:"，有紅茶、青茶、烏龍茶和香片等。", answer:"五花八門", explain:"「五花八門」形容種類繁多。" },
+      { id:"c4_4", before:"真正懂得喝茶的人，", after:"用方便的茶袋或即溶咖啡來代替茶葉。", answer:"絕不", explain:"心智圖：拒絕茶袋（像拒絕即溶咖啡），態度很堅決，用「絕不」。" },
+      { id:"c4_5", before:"泡茶時，他們很", after:"泡茶的方式、時間、次數和茶具。", answer:"講究", explain:"「對……很講究」是本課核心句型，表示對品質或細節非常注重。" },
+      { id:"c4_6", before:"這家茶藝館的裝潢", after:"，很適合一個人品茶看書。", answer:"古色古香", explain:"課文重點：茶藝館古色古香，很合適品茶看書或喝茶聊天。" }
+    ]
+  },
+  L5: {
+    title: "第五課：紅娘（婚姻觀念）",
+    bank: ["觀念", "保守", "積極", "偏向", "接受", "悲劇", "因人而異", "意見"],
+    items: [
+      { id:"c5_1", before:"傳統上，父母或親戚朋友會", after:"地幫忙介紹對象。", answer:"積極", explain:"課文重點：父母或親戚朋友會積極地幫忙介紹對象。" },
+      { id:"c5_2", before:"在舊式社會裡，人們對婚姻的看法比較", after:"，多由父母決定。", answer:"保守", explain:"心智圖：舊式社會（保守），婚姻由父母決定。" },
+      { id:"c5_3", before:"過去子女的", after:"常不受重視，婚前又缺少交往。", answer:"意見", explain:"心智圖：子女意見不受重視。" },
+      { id:"c5_4", before:"婚前彼此缺少了解，有時會造成婚姻", after:"。", answer:"悲劇", explain:"心智圖：婚前缺少交往 → 造成悲劇。" },
+      { id:"c5_5", before:"雖然男女平等的口號流行，但一般人到底還是比較", after:"傳統。", answer:"偏向", explain:"課文重點：一般人到底還是比較偏向傳統，不太能接受單身女性。" },
+      { id:"c5_6", before:"現代人舉辦婚禮的方式", after:"，有人選教堂，有人選飯店。", answer:"因人而異", explain:"心智圖：婚禮習俗方式因人而異（教堂/飯店）。" }
+    ]
+  },
+  L6: {
+    title: "第六課：台北交通",
+    bank: ["蛇行", "騎樓", "塞車", "甚至", "增加", "遵守", "形容", "解決"],
+    items: [
+      { id:"c6_1", before:"台北街頭上，汽車排成長龍，機車在車陣中", after:"。", answer:"蛇行", explain:"課文重點：汽車排成長龍，機車蛇行其中。" },
+      { id:"c6_2", before:"行人在", after:"下停放的機車和攤販中間步步慢行。", answer:"騎樓", explain:"課文重點：行人在騎樓下停放的機車和攤販中間步步慢行。" },
+      { id:"c6_3", before:"上下班時主要道路", after:"，公車也常客滿。", answer:"塞車", explain:"課文重點：主要道路塞車，市區停車不容易。" },
+      { id:"c6_4", before:"上下班時間公車常客滿，", after:"連計程車也不見得叫得到。", answer:"甚至", explain:"「甚至」表示更進一層的情況。" },
+      { id:"c6_5", before:"因為人口和車輛快速", after:"，再加上駕駛人不守規則，交通越來越亂。", answer:"增加", explain:"課文重點：人口和車輛增加得太快，再加上有些駕駛和行人不遵守交通規則。" },
+      { id:"c6_6", before:"市民希望地下鐵的建立能根本", after:"台北的交通問題。", answer:"解決", explain:"課文重點：課文希望地下鐵的建立能根本解決台北的交通問題。" }
+    ]
+  }
+};
+
+const GRAMMAR_GROUPS = [
+  // L4
+  {
+    id:"g4_1", lesson:"L4", pattern:"S. 對……很講究",
+    note:"結構：主語 + 對 + 名詞/動作 + 很講究（表示非常注重細節與品質）",
+    questions:[
+      { id:"gq4_1", q:"1. 一個懂得喝茶的人會注意什麼？", ans:"一個懂得喝茶的人<span class='hl'>對</span>泡茶的方式、時間、次數和茶具都<span class='hl'>很講究</span>。", tip:"套用課文內容：泡茶的方式、時間、次數、茶具。" },
+      { id:"gq4_2", q:"2. 專業的廚師在選擇食材方面，對什麼很講究？", ans:"專業的廚師<span class='hl'>對</span>食材的新鮮度和品質<span class='hl'>很講究</span>。", tip:"主語「專業的廚師」+ 對 + 食材的某方面 + 很講究。" },
+      { id:"gq4_3", q:"3. 你在挑選生活用品（如衣服、文具）時，你對什麼很講究？", ans:"我在挑選衣服的時候，<span class='hl'>對</span>衣服的材質和顏色<span class='hl'>很講究</span>。（自由作答，須包含「對……很講究」）", tip:"確認句子裡有「對……很講究」。" }
+    ]
+  },
+  {
+    id:"g4_2", lesson:"L4", pattern:"各有各的 / 各 V 各的",
+    note:"結構：表示每個人或每種事物都有自己不同的方式、看法或特色。",
+    questions:[
+      { id:"gq4_4", q:"1. 台灣的不同種類的小吃，味道都一樣嗎？", ans:"不一樣，台灣不同種類的小吃<span class='hl'>各有各的</span>特色和味道。", tip:"用「各有各的＋名詞（特色/味道）」。" },
+      { id:"gq4_5", q:"2. 班上的同學都用同樣的方式準備考試嗎？", ans:"不是，班上的同學<span class='hl'>各有各的</span>讀書方法。（或：大家<span class='hl'>各</span>準備<span class='hl'>各的</span>。）", tip:"可用「各有各的＋方法/習慣」。" },
+      { id:"gq4_6", q:"3. 你和你的朋友對週末的計畫有不同的看法，你們最後決定怎麼辦？", ans:"既然大家的看法不同，我們最後決定星期六<span class='hl'>各</span>過<span class='hl'>各的</span>（或：<span class='hl'>各</span>做<span class='hl'>各的</span>事）。", tip:"用「各＋單音節動詞＋各的」。" }
+    ]
+  },
+  {
+    id:"g4_3", lesson:"L4", pattern:"非 V. 不可",
+    note:"結構：非 + 動詞片語 + 不可（表示「一定要……」，語氣堅決）",
+    questions:[
+      { id:"gq4_7", q:"1. 如果你想煮一杯香濃的咖啡，非用哪一種咖啡不可？", ans:"如果想煮一杯香濃的咖啡，<span class='hl'>非用</span>現磨的咖啡豆<span class='hl'>不可</span>。", tip:"不要漏掉「非」和「不可」。" },
+      { id:"gq4_8", q:"2. 在台灣旅行，你認為哪個地方是大家一定要去參觀的？", ans:"在台灣旅行，我認為故宮博物院（或：夜市/太魯閣）是大家<span class='hl'>非去參觀不可</span>的地方。", tip:"動詞「去參觀」放在「非……不可」中間。" },
+      { id:"gq4_9", q:"3. 你覺得在準備中文考試時，哪件事情是非做不可的？", ans:"我覺得準備中文考試時，複習生詞和寫漢字是<span class='hl'>非做不可</span>的事情。", tip:"注意「非做不可」的位置。" }
+    ]
+  },
+  // L5
+  {
+    id:"g5_1", lesson:"L5", pattern:"不論＋問題（A不A / 怎麼樣、哪裡、誰 / 多Vs）",
+    note:"結構：不論 + 疑問句/正反問句 + 都……（表示在任何條件下結果都一樣）",
+    questions:[
+      { id:"gq5_1", q:"1. 這次期末考很難，你會放棄嗎？", ans:"<span class='hl'>不論</span>這次期末考<span class='hl'>多難</span>，我都不會放棄。", tip:"搭配「都」使用，「不論……多難，我都……」。" },
+      { id:"gq5_2", q:"2. 一邊念大學、一邊打工很辛苦，你會繼續下去嗎？", ans:"<span class='hl'>不論</span>一邊念大學一邊打工<span class='hl'>有多辛苦</span>，我都會繼續下去。", tip:"也可說「不論辛苦不辛苦，我都……」。" },
+      { id:"gq5_3", q:"3. 你的家人（或朋友）對你來台灣唸書的決定有不同的意見，你會改變你的想法嗎？", ans:"<span class='hl'>不論</span>家人和朋友有什麼意見，我都不會改變來台灣唸書的想法。", tip:"用疑問詞「什麼/誰/怎麼」搭配「都」。" }
+    ]
+  },
+  {
+    id:"g5_2", lesson:"L5", pattern:"（全部）……，尤其是 N.",
+    note:"結構：先說整體情況，再用「尤其是……」指出最突出的部分。",
+    questions:[
+      { id:"gq5_4", q:"1. 你覺得準備期末考很難嗎？哪一門課特別難？", ans:"我覺得準備期末考很難，<span class='hl'>尤其是</span>讀寫課（的漢字）。", tip:"前面先講整體，逗號後接「尤其是＋名詞」。" },
+      { id:"gq5_5", q:"2. 你對台灣的美食很有興趣，你最喜歡哪一種食物？", ans:"台灣的美食都很好吃，<span class='hl'>尤其是</span>牛肉麵（或：小籠包）。", tip:"「……都……，尤其是……」。" },
+      { id:"gq5_6", q:"3. 哈利波特的小說很好看，哪一本最好看？", ans:"哈利波特的每一本小說都很好看，<span class='hl'>尤其是</span>第一集（或：最後一集）。", tip:"指出最喜歡的那一本。" }
+    ]
+  },
+  {
+    id:"g5_3", lesson:"L5", pattern:"A……。至於 B (N./問題)，……",
+    note:"結構：先說明 A，接著用「至於 B，……」轉換話題討論另一件事。",
+    questions:[
+      { id:"gq5_7", q:"1. 你這學期中文課學得怎麼樣？那下個學期你有什麼計畫？", ans:"這學期的中文課我學得不錯。<span class='hl'>至於</span>下個學期的計畫，我想繼續練習寫作。", tip:"先答第一題，再用「至於……」答第二題。" },
+      { id:"gq5_8", q:"2. 讀寫課的期末考你準備好了嗎？綜合課的考試呢？", ans:"讀寫課的期末考我準備得差不多了。<span class='hl'>至於</span>綜合課的考試，我還需要再複習一下。", tip:"用「至於＋B」自然銜接第二個問題。" },
+      { id:"gq5_9", q:"3. 小美決定要結婚了，婚禮的方式她決定了嗎？", ans:"小美決定要結婚了。<span class='hl'>至於</span>婚禮的方式，她還沒決定好。", tip:"「至於」後面可接名詞片語「婚禮的方式」。" }
+    ]
+  },
+  {
+    id:"g5_4", lesson:"L5", pattern:"並不 / 並沒",
+    note:"結構：主語 + 並不 / 並沒（有）+ ……（用來委婉或明確地否定對方的想法/事實）",
+    questions:[
+      { id:"gq5_10", q:"1. 華語系的學生星期六有課。", ans:"不對，華語系的學生星期六<span class='hl'>並沒有</span>課。", tip:"否定既定事實或狀態可用「並沒有」。" },
+      { id:"gq5_11", q:"2. 決定結婚對象時，你認為爺爺、奶奶的意見重要嗎？", ans:"現代人決定結婚對象時，爺爺奶奶的意見<span class='hl'>並不</span>一定最重要（或：<span class='hl'>並不</span>重要）。", tip:"否定形容詞/看法常用「並不」。" },
+      { id:"gq5_12", q:"3. 你今天早上吃臭豆腐了吧？！", ans:"沒有，我今天早上<span class='hl'>並沒</span>吃臭豆腐。", tip:"否定過去發生的動作，用「並沒（有）」。" }
+    ]
+  },
+  // L6
+  {
+    id:"g6_1", lesson:"L6", pattern:"……，甚至……",
+    note:"結構：前後兩句語意遞進，後句比前句程度更深或更極端。",
+    questions:[
+      { id:"gq6_1", q:"1. 學生為了提高中文能力，做什麼？", ans:"學生為了提高中文能力，每天練習寫漢字，<span class='hl'>甚至</span>週末也在圖書館複習。", tip:"後句要顯示更進一步的努力。" },
+      { id:"gq6_2", q:"2. 你最近的生活是不是非常辛苦？你累到什麼程度？", ans:"我最近非常累，晚上常常睡不好，<span class='hl'>甚至</span>連吃飯的時間都沒有。", tip:"用「甚至」舉出最極端的疲累情況。" },
+      { id:"gq6_3", q:"3. 大颱風來的時候，能不能去上課？", ans:"大颱風來的時候不能去上課，<span class='hl'>甚至</span>連出門都很危險。", tip:"遞進說明颱風天的嚴重性。" }
+    ]
+  },
+  {
+    id:"g6_2", lesson:"L6", pattern:"非得……，才（能）……",
+    note:"結構：非得 + 必要條件/動作 + 才（能）+ 結果（強調必須做到某事才能達成）",
+    questions:[
+      { id:"gq6_4", q:"1. 上下班時間路上常塞車，如果你不想遲到，出門前非得注意什麼？", ans:"如果不想遲到，出門前<span class='hl'>非得</span>提早出門（或：注意路況），<span class='hl'>才不會</span>遲到。", tip:"注意「非得……，才……」的搭配。" },
+      { id:"gq6_5", q:"2. 那家小吃店的客人很多，你想吃到那裡的小吃，非得怎麼做？", ans:"你想吃到那裡的小吃，<span class='hl'>非得</span>早一點去排隊，<span class='hl'>才</span>吃得到。", tip:"「非得＋動作＋才＋結果」。" },
+      { id:"gq6_6", q:"3. 想提高中文程度，只在上課時說中文夠不夠？你非得怎麼做？", ans:"只在上課時說中文不夠，我們<span class='hl'>非得</span>下課後也多練習說和寫，<span class='hl'>才能</span>提高中文程度。", tip:"課文應用句型，強調必要條件。" }
+    ]
+  },
+  {
+    id:"g6_3", lesson:"L6", pattern:"不見得",
+    note:"結構：主語 + 不見得 + ……（表示「不一定」，用來反駁絕對的說法）",
+    questions:[
+      { id:"gq6_7", q:"1. 有人說：「上下班時間，開車一定比坐公車快。」你同意嗎？為什麼？", ans:"我不同意，上下班時間開車<span class='hl'>不見得</span>比坐公車快，因為主要道路常塞車。", tip:"用「不見得」打破「一定」的說法，並說明原因。" },
+      { id:"gq6_8", q:"2. 有人說：「貴的東西，品質一定比較好。」你同意嗎？為什麼？", ans:"我不同意，貴的東西品質<span class='hl'>不見得</span>比較好，有時候只是牌子比較有名。", tip:"「不見得＋比較好」。" },
+      { id:"gq6_9", q:"3. 有人說：「住在國際大都市，生活一定很方便。」你同意嗎？為什麼？", ans:"我不同意，住在國際大都市生活<span class='hl'>不見得</span>都方便，有時候交通很擠、生活費也很高。", tip:"說明不見得方便的原因。" }
+    ]
+  },
+  {
+    id:"g6_4", lesson:"L6", pattern:"主要是因為……，再加上……，於是……",
+    note:"結構：主要原因 + 次要/疊加原因 + 導致的結果",
+    questions:[
+      { id:"gq6_10", q:"1. 昨天小明起得晚，出門後又碰到塞車，結果上課遲到了。請說明原因和結果。", ans:"昨天小明遲到，<span class='hl'>主要是因為</span>他起得晚，<span class='hl'>再加上</span>出門後又碰到塞車，<span class='hl'>於是</span>上課遲到了。", tip:"把三個條件依序放進「主要是因為……，再加上……，於是……」。" },
+      { id:"gq6_11", q:"2. 一家小吃店的東西既經濟又好吃，老闆對顧客也很有耐心，後來客人越來越多。請說明原因和結果。", ans:"那家小吃店生意很好，<span class='hl'>主要是因為</span>東西既經濟又好吃，<span class='hl'>再加上</span>老闆對顧客很有耐心，<span class='hl'>於是</span>客人越來越多。", tip:"因果關係清楚連接。" },
+      { id:"gq6_12", q:"3. 你住過的城市曾經有什麼交通問題？請說明兩個原因，以及後來發生的情況。", ans:"我住過的城市常塞車，<span class='hl'>主要是因為</span>人口太多，<span class='hl'>再加上</span>大眾運輸不夠方便，<span class='hl'>於是</span>大家只好自己開車，交通變得更擠。", tip:"包含兩個原因與一個結果。" }
+    ]
+  }
+];
+
+const READING_LESSONS = {
+  L4: {
+    title: "第四課：飲茶文化（課文重點精華）",
+    passage: `茶是中國人家庭必備的傳統日常飲料。對許多人來說，喝茶不只是為了解渴，更是一種享受，也是一種藝術。在現代社會，雖然咖啡很流行，但茶仍然是許多人心中的最佳飲料。
+    <br><br>懂得喝茶的人對泡茶非常講究，他們重視泡茶的方式、時間和次數，對茶具也十分講究。此外，選擇茶葉更是一門學問，市面上的茶葉種類五花八門，有紅茶、青茶、烏龍茶、香片等。真正懂得品茶的人，絕不用方便的茶袋來泡茶，就像愛喝咖啡的人拒絕即溶咖啡一樣。
+    <br><br>隨著飲茶文化走向街頭，各地出現了許多古色古香的茶藝館。茶藝館的環境安靜雅緻，很適合一個人去那裡品茶看書，或是和三兩好友一起喝茶聊天。`,
+    questions: [
+      { id:"rq4_1", q:"1. 根據課文，喝茶有什麼好處？", ans:"喝茶不只是解渴，而且是一種享受，一種藝術。", note:"對應課文重點表第 1 題。" },
+      { id:"rq4_2", q:"2. 懂得喝茶的人重視什麼？", ans:"重視泡茶的方式、時間、次數，對茶具也十分講究。", note:"對應課文重點表第 2 題。" },
+      { id:"rq4_3", q:"3. 選擇茶葉容易嗎？為什麼？", ans:"不容易，選擇茶葉是一門學問，因為茶葉的種類五花八門（例如紅茶、青茶、烏龍茶、香片等）。", note:"對應課文重點表第 3 題。" },
+      { id:"rq4_4", q:"4. 茶藝館是一個怎麼樣的地方？適合在那裡做什麼？", ans:"茶藝館古色古香，很合適一個人品茶看書，或是和三兩好友喝茶聊天。", note:"對應課文重點表第 4 題。" }
+    ]
+  },
+  L5: {
+    title: "第五課：紅娘（婚姻觀念）（課文重點精華）",
+    passage: `在傳統的中國家庭觀念裡，結婚生子是一生最重要的一件事。如果女性過了三十歲還沒結婚，父母或親戚朋友就會非常著急，積極地幫忙介紹對象。在舊式社會裡，人們對婚姻的看法比較保守，婚姻往往由父母決定，子女的意見不受重視，男女在婚前缺少交往，因此有時會造成悲劇。
+    <br><br>到了現代社會，婚姻觀念有了很大的轉變。現在的男女可以自由談戀愛，交友的管道也很多，包括相親、參加團體活動，甚至在報上徵婚。雖然「男女平等」的口號很流行，但一般人到底還是比較偏向傳統，不太能接受不打算結婚的單身女性。
+    <br><br>至於婚禮習俗，現代人舉辦婚禮的方式因人而異，有人在教堂舉行，也有人在飯店請客。不過，婚禮上一定得請親朋好友喝喜酒，客人也會包紅包給新人，祝福他們「百年好合」或「早生貴子」。`,
+    questions: [
+      { id:"rq5_1", q:"1. 傳統上，人們對婚姻的觀念和態度是什麼？", ans:"結婚生子是一生最重要的一件事；父母或親戚朋友會積極地幫忙介紹對象。", note:"對應課文重點表第 1 題。" },
+      { id:"rq5_2", q:"2. 舊式社會的婚姻為什麼有時會造成悲劇？", ans:"因為舊式社會比較保守，婚姻由父母決定，子女意見不受重視，且男女婚前缺少交往。", note:"對應心智圖「舊式社會（保守）」分支。" },
+      { id:"rq5_3", q:"3. 現代人對婚姻的看法是什麼？有哪些管道可以認識對象？", ans:"男女可以自由談戀愛；交友管道包括相親、團體活動、報上徵婚。", note:"對應課文重點表第 2 題。" },
+      { id:"rq5_4", q:"4. 現代社會雖然流行男女平等，但一般人的態度偏向什麼？", ans:"一般人到底還是比較偏向傳統，不太能接受不打算結婚的單身女性。", note:"對應課文重點表第 3 題。" },
+      { id:"rq5_5", q:"5. 婚禮有哪些重要習俗？客人會給什麼祝福？", ans:"一定得請親朋好友喝喜酒；親戚朋友會包紅包給新人，祝福「百年好合」或「早生貴子」。", note:"對應課文重點表第 4 題。" }
+    ]
+  },
+  L6: {
+    title: "第六課：台北交通（課文重點精華）",
+    passage: `走在台北的街頭，常常可以看到令人緊張的景象：主要道路上的汽車排成長龍，機車在車陣中蛇行；而行人在騎樓下停放的機車和攤販中間，也只能步步慢行。
+    <br><br>上下班的時候，出門更是有許多困難。不僅主要道路容易塞車，市區停車也不容易；公車常常客滿，乘客非得有耐心才能等到車，甚至連計程車也不見得叫得到。
+    <br><br>台北交通之所以這麼擠亂，主要是因為人口和車輛增加得太快，再加上有些駕駛和行人不遵守交通規則，於是情況越來越糟糕。因此，人們常用「馬路如虎口」來形容台北街頭的危險，意思就是走在馬路上就像在老虎的嘴邊一樣。市民都很關心如何改善交通以及減少車禍的發生，當時的人們也希望地下鐵的建立能從根本解決台北的交通問題。`,
+    questions: [
+      { id:"rq6_1", q:"1. 台北街頭有哪些景象？", ans:"汽車排成長龍，機車蛇行其中；行人在騎樓下停放的機車和攤販中間步步慢行。", note:"對應課文重點表第 1 題。" },
+      { id:"rq6_2", q:"2. 上下班時，出門有哪些困難？", ans:"主要道路塞車，市區停車不容易；公車常客滿，非得有耐心才能等到車，甚至連計程車也不見得叫得到。", note:"對應課文重點表第 2 題。" },
+      { id:"rq6_3", q:"3. 台北交通擠亂的原因是什麼？", ans:"人口和車輛增加得太快，再加上有些駕駛和行人不遵守交通規則，於是情況越來越糟糕。", note:"對應課文重點表第 3 題。" },
+      { id:"rq6_4", q:"4. 「馬路如虎口」形容什麼？市民對將來有什麼期待？", ans:"「馬路如虎口」形容台北街頭很危險，走在馬路上就像在老虎的嘴邊一樣。市民關心如何改善交通及減少車禍，並希望地下鐵的建立能根本解決交通問題。", note:"對應課文重點表第 4–5 題。" }
+    ]
+  }
+};
+
+// ==================== STATE ====================
+const STORAGE_KEY = "taiwan_l4_l6_review_v1";
+let state = {
+  stage: 1,
+  s1Filter: "all",
+  s1Index: 0,
+  s1ShowGhost: false,
+  s1Status: {},     // { h1: "ok" | "wrong" }
+  s2Lesson: "L4",
+  s2Answers: {},    // { c4_1: "享受" }
+  s2Checked: {},    // { L4: true }
+  s3Filter: "all",
+  s3Answers: {},    // { gq4_1: "..." }
+  s3Done: {},       // { gq4_1: true }
+  s4Lesson: "L4",
+  s4Answers: {},    // { rq4_1: "..." }
+  s4Done: {},       // { rq4_1: true }
+  starred: {}       // { id: true }
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) state = { ...state, ...JSON.parse(raw) };
+  } catch (e) {}
+}
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+  updateAllStats();
+}
+
+// ==================== STATS & NAV ====================
+function updateAllStats() {
+  const s1DoneCount = Object.keys(state.s1Status).length;
+  document.getElementById("stat-s1").textContent = `${s1DoneCount} / ${HANZI_WORDS.length}`;
+
+  let s2Correct = 0;
+  Object.values(CLOZE_SETS).forEach(set => {
+    set.items.forEach(it => {
+      if (state.s2Checked[it.id.slice(1,2) === "4" ? "L4" : it.id.slice(1,2) === "5" ? "L5" : "L6"] && state.s2Answers[it.id] === it.answer) {
+        s2Correct++;
+      }
+    });
+  });
+  document.getElementById("stat-s2").textContent = `${s2Correct} / 18`;
+
+  const s3Count = Object.keys(state.s3Done).length;
+  document.getElementById("stat-s3").textContent = `${s3Count} / 33`;
+
+  const s4Count = Object.keys(state.s4Done).length;
+  document.getElementById("stat-s4").textContent = `${s4Count} / 13`;
+
+  const reviewIds = getReviewItemIds();
+  document.getElementById("reviewCount").textContent = reviewIds.length;
+}
+
+function getReviewItemIds() {
+  const set = new Set(Object.keys(state.starred).filter(k => state.starred[k]));
+  Object.entries(state.s1Status).forEach(([k, v]) => { if (v === "wrong") set.add(k); });
+  Object.entries(CLOZE_SETS).forEach(([lesson, data]) => {
+    if (state.s2Checked[lesson]) {
+      data.items.forEach(it => {
+        if (state.s2Answers[it.id] !== it.answer) set.add(it.id);
+      });
+    }
+  });
+  return Array.from(set);
+}
+
+document.querySelectorAll(".stage-tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    state.stage = Number(btn.dataset.stage);
+    document.querySelectorAll(".stage-tab").forEach(t => t.classList.toggle("active", t === btn));
+    document.querySelectorAll(".stage-panel").forEach(p => p.classList.add("hidden"));
+    document.getElementById(`stage-${state.stage}`).classList.remove("hidden");
+    saveState();
+  });
+});
+
+document.getElementById("btnProjector").addEventListener("click", () => {
+  document.body.classList.toggle("projector-mode");
+});
+
+document.getElementById("btnReset").addEventListener("click", () => {
+  if (confirm("確定要清除所有作答紀錄與難題標記嗎？")) {
+    localStorage.removeItem(STORAGE_KEY);
+    location.reload();
+  }
+});
+
+// ==================== STAGE 1: HANZI ====================
+function getFilteredHanzi() {
+  if (state.s1Filter === "all") return HANZI_WORDS;
+  if (state.s1Filter === "starred") {
+    const rev = new Set(getReviewItemIds());
+    return HANZI_WORDS.filter(w => rev.has(w.id));
+  }
+  return HANZI_WORDS.filter(w => w.lesson === state.s1Filter);
+}
+
+function renderStage1() {
+  const list = getFilteredHanzi();
+  const listEl = document.getElementById("s1-word-list");
+  listEl.innerHTML = "";
+
+  if (list.length === 0) {
+    listEl.innerHTML = `<div style="color:var(--text-muted); padding:12px;">目前沒有標記的難題。</div>`;
+    return;
+  }
+  if (state.s1Index >= list.length) state.s1Index = 0;
+
+  list.forEach((w, idx) => {
+    const div = document.createElement("div");
+    div.className = "word-item" + (idx === state.s1Index ? " active" : "");
+    const st = state.s1Status[w.id];
+    const star = state.starred[w.id] ? "⭐" : "";
+    const statusIcon = st === "ok" ? "✅" : st === "wrong" ? "❌" : "⬜";
+    div.innerHTML = `
+      <span><span class="lesson-tag ${w.lesson.toLowerCase()}">${w.lesson}</span> ${w.pinyin}</span>
+      <span class="word-item-status">${star} ${statusIcon}</span>
+    `;
+    div.addEventListener("click", () => {
+      state.s1Index = idx;
+      renderStage1();
+    });
+    listEl.appendChild(div);
+  });
+
+  const cur = list[state.s1Index];
+  const tag = document.getElementById("s1-lesson-tag");
+  tag.textContent = cur.lesson === "L4" ? "第四課" : cur.lesson === "L5" ? "第五課" : "第六課";
+  tag.className = "lesson-tag " + cur.lesson.toLowerCase();
+  document.getElementById("s1-counter").textContent = `${state.s1Index + 1} / ${list.length}`;
+  document.getElementById("s1-pinyin").textContent = cur.pinyin;
+  document.getElementById("s1-hint-box").textContent = "語境提示：" + cur.hint;
+  document.getElementById("s1-hint-box").classList.add("hidden");
+  document.getElementById("s1-answer-hanzi").textContent = cur.word;
+  document.getElementById("s1-answer-box").classList.remove("show");
+  document.getElementById("s1-type-input").value = "";
+  document.getElementById("s1-type-result").textContent = "";
+
+  const starBtn = document.getElementById("s1-star");
+  starBtn.classList.toggle("starred", !!state.starred[cur.id]);
+  starBtn.textContent = state.starred[cur.id] ? "⭐ 已標記難題" : "⭐ 標記難題";
+
+  buildCanvases(cur.word);
+}
+
+function buildCanvases(word) {
+  const row = document.getElementById("s1-canvases");
+  row.innerHTML = "";
+  const chars = Array.from(word);
+  chars.forEach(ch => {
+    const box = document.createElement("div");
+    box.className = "char-box";
+    box.innerHTML = `
+      <svg class="grid-bg" viewBox="0 0 100 100">
+        <line x1="50" y1="0" x2="50" y2="100" stroke="#e2e8f0" stroke-dasharray="4 4" stroke-width="1"/>
+        <line x1="0" y1="50" x2="100" y2="50" stroke="#e2e8f0" stroke-dasharray="4 4" stroke-width="1"/>
+        <line x1="0" y1="0" x2="100" y2="100" stroke="#f1f5f9" stroke-dasharray="3 3" stroke-width="1"/>
+        <line x1="100" y1="0" x2="0" y2="100" stroke="#f1f5f9" stroke-dasharray="3 3" stroke-width="1"/>
+      </svg>
+      <div class="ghost-char ${state.s1ShowGhost ? "" : "hidden"}">${ch}</div>
+      <canvas width="300" height="300"></canvas>
+    `;
+    const canvas = box.querySelector("canvas");
+    const ctx = canvas.getContext("2d");
+    ctx.lineWidth = 8;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.strokeStyle = "#1e293b";
+
+    let drawing = false;
+    const getPos = (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left) * (canvas.width / rect.width),
+        y: (clientY - rect.top) * (canvas.height / rect.height)
+      };
+    };
+    const start = (e) => { e.preventDefault(); drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
+    const move = (e) => { if (!drawing) return; e.preventDefault(); const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
+    const end = () => { drawing = false; };
+
+    canvas.addEventListener("mousedown", start);
+    canvas.addEventListener("mousemove", move);
+    window.addEventListener("mouseup", end);
+    canvas.addEventListener("touchstart", start, { passive:false });
+    canvas.addEventListener("touchmove", move, { passive:false });
+    canvas.addEventListener("touchend", end);
+
+    row.appendChild(box);
+  });
+}
+
+document.querySelectorAll("#s1-filters .filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#s1-filters .filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.s1Filter = btn.dataset.filter;
+    state.s1Index = 0;
+    renderStage1();
+  });
+});
+
+document.getElementById("s1-prev").addEventListener("click", () => {
+  const list = getFilteredHanzi();
+  if (!list.length) return;
+  state.s1Index = (state.s1Index - 1 + list.length) % list.length;
+  renderStage1();
+});
+document.getElementById("s1-next").addEventListener("click", () => {
+  const list = getFilteredHanzi();
+  if (!list.length) return;
+  state.s1Index = (state.s1Index + 1) % list.length;
+  renderStage1();
+});
+document.getElementById("s1-clear").addEventListener("click", () => {
+  document.querySelectorAll("#s1-canvases canvas").forEach(c => {
+    c.getContext("2d").clearRect(0, 0, c.width, c.height);
+  });
+});
+document.getElementById("s1-toggle-ghost").addEventListener("click", () => {
+  state.s1ShowGhost = !state.s1ShowGhost;
+  document.querySelectorAll("#s1-canvases .ghost-char").forEach(el => {
+    el.classList.toggle("hidden", !state.s1ShowGhost);
+  });
+});
+document.getElementById("s1-toggle-hint").addEventListener("click", () => {
+  document.getElementById("s1-hint-box").classList.toggle("hidden");
+});
+document.getElementById("s1-check").addEventListener("click", () => {
+  document.getElementById("s1-answer-box").classList.add("show");
+});
+document.getElementById("s1-speak").addEventListener("click", () => {
+  const list = getFilteredHanzi();
+  if (!list.length || !("speechSynthesis" in window)) return;
+  const utter = new SpeechSynthesisUtterance(list[state.s1Index].word);
+  utter.lang = "zh-TW";
+  utter.rate = 0.85;
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(utter);
+});
+document.getElementById("s1-type-check").addEventListener("click", () => {
+  const list = getFilteredHanzi();
+  if (!list.length) return;
+  const cur = list[state.s1Index];
+  const val = document.getElementById("s1-type-input").value.trim();
+  const res = document.getElementById("s1-type-result");
+  if (!val) { res.textContent = "請先輸入漢字"; res.style.color = "var(--text-muted)"; return; }
+  if (val === cur.word) {
+    res.textContent = "✅ 完全正確！";
+    res.style.color = "var(--success)";
+    state.s1Status[cur.id] = "ok";
+    saveState();
+    renderStage1();
+    document.getElementById("s1-answer-box").classList.add("show");
+  } else {
+    res.textContent = `❌ 再試試看（你輸入了：${val}）`;
+    res.style.color = "var(--danger)";
+  }
+});
+document.getElementById("s1-mark-ok").addEventListener("click", () => {
+  const cur = getFilteredHanzi()[state.s1Index];
+  state.s1Status[cur.id] = "ok";
+  saveState();
+  renderStage1();
+  document.getElementById("s1-answer-box").classList.add("show");
+});
+document.getElementById("s1-mark-wrong").addEventListener("click", () => {
+  const cur = getFilteredHanzi()[state.s1Index];
+  state.s1Status[cur.id] = "wrong";
+  state.starred[cur.id] = true;
+  saveState();
+  renderStage1();
+  document.getElementById("s1-answer-box").classList.add("show");
+});
+document.getElementById("s1-star").addEventListener("click", () => {
+  const cur = getFilteredHanzi()[state.s1Index];
+  state.starred[cur.id] = !state.starred[cur.id];
+  saveState();
+  renderStage1();
+  document.getElementById("s1-answer-box").classList.add("show");
+});
+
+// ==================== STAGE 2: CLOZE ====================
+let activeBlankId = null;
+
+function renderStage2() {
+  const data = CLOZE_SETS[state.s2Lesson];
+  const bankEl = document.getElementById("s2-word-bank");
+  const qEl = document.getElementById("s2-questions");
+
+  const usedWords = new Set(data.items.map(it => state.s2Answers[it.id]).filter(Boolean));
+  bankEl.innerHTML = "";
+  data.bank.forEach(w => {
+    const chip = document.createElement("button");
+    chip.className = "bank-chip" + (usedWords.has(w) ? " used" : "");
+    chip.textContent = w;
+    chip.addEventListener("click", () => {
+      if (!activeBlankId) {
+        const firstEmpty = data.items.find(it => !state.s2Answers[it.id]) || data.items[0];
+        activeBlankId = firstEmpty.id;
+      }
+      state.s2Answers[activeBlankId] = w;
+      const idx = data.items.findIndex(it => it.id === activeBlankId);
+      const next = data.items.slice(idx + 1).find(it => !state.s2Answers[it.id]);
+      activeBlankId = next ? next.id : null;
+      saveState();
+      renderStage2();
+    });
+    bankEl.appendChild(chip);
+  });
+
+  qEl.innerHTML = "";
+  const isChecked = !!state.s2Checked[state.s2Lesson];
+  data.items.forEach((it, idx) => {
+    const userVal = state.s2Answers[it.id] || "";
+    const isCorrect = isChecked && userVal === it.answer;
+    const isWrong = isChecked && userVal !== it.answer;
+    const div = document.createElement("div");
+    div.className = "cloze-item" + (isCorrect ? " correct" : isWrong ? " wrong" : "");
+
+    const blankClass = "cloze-blank" + (activeBlankId === it.id ? " active-blank" : "");
+    div.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+        <div class="cloze-sentence" style="flex:1;">
+          <strong>${idx + 1}.</strong> ${it.before}<span class="${blankClass}" data-id="${it.id}">${userVal || "（點選填詞）"}</span>${it.after}
+        </div>
+        <button class="btn btn-star btn-sm ${state.starred[it.id] ? "starred" : ""}" data-star="${it.id}">
+          ${state.starred[it.id] ? "⭐ 已標記" : "⭐ 難題"}
+        </button>
+      </div>
+      ${isChecked ? `
+        <div style="margin-top:8px; font-size:0.9rem;">
+          ${isCorrect ? `<span style="color:var(--success); font-weight:700;">✅ 正確！</span>` : `<span style="color:var(--danger); font-weight:700;">❌ 正確答案：${it.answer}</span>`}
+          <span style="color:var(--text-muted); margin-left:8px;">｜ ${it.explain}</span>
+        </div>
+      ` : ""}
+    `;
+    div.querySelector(".cloze-blank").addEventListener("click", () => {
+      activeBlankId = it.id;
+      renderStage2();
+    });
+    div.querySelector("[data-star]").addEventListener("click", () => {
+      state.starred[it.id] = !state.starred[it.id];
+      saveState();
+      renderStage2();
+    });
+    qEl.appendChild(div);
+  });
+}
+
+document.querySelectorAll("#s2-filters .filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#s2-filters .filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.s2Lesson = btn.dataset.filter;
+    activeBlankId = null;
+    renderStage2();
+  });
+});
+document.getElementById("s2-check-all").addEventListener("click", () => {
+  state.s2Checked[state.s2Lesson] = true;
+  saveState();
+  renderStage2();
+});
+document.getElementById("s2-clear-all").addEventListener("click", () => {
+  CLOZE_SETS[state.s2Lesson].items.forEach(it => delete state.s2Answers[it.id]);
+  state.s2Checked[state.s2Lesson] = false;
+  activeBlankId = null;
+  saveState();
+  renderStage2();
+});
+
+// ==================== STAGE 3: GRAMMAR ====================
+function renderStage3() {
+  const container = document.getElementById("s3-container");
+  container.innerHTML = "";
+  const rev = new Set(getReviewItemIds());
+
+  let groups = GRAMMAR_GROUPS;
+  if (state.s3Filter === "L4" || state.s3Filter === "L5" || state.s3Filter === "L6") {
+    groups = groups.filter(g => g.lesson === state.s3Filter);
+  }
+
+  let anyRendered = false;
+  groups.forEach(g => {
+    const qs = state.s3Filter === "starred" ? g.questions.filter(q => rev.has(q.id)) : g.questions;
+    if (qs.length === 0) return;
+    anyRendered = true;
+
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `
+      <div class="pattern-header">
+        <div>
+          <span class="lesson-tag ${g.lesson.toLowerCase()}">${g.lesson}</span>
+          <span class="pattern-badge" style="margin-left:8px;">${g.pattern}</span>
+        </div>
+        <div style="font-size:0.85rem; color:var(--text-muted);">${g.note}</div>
+      </div>
+    `;
+
+    qs.forEach(q => {
+      const qDiv = document.createElement("div");
+      qDiv.className = "q-block";
+      const val = state.s3Answers[q.id] || "";
+      const isDone = !!state.s3Done[q.id];
+      qDiv.innerHTML = `
+        <div class="q-prompt">${q.q}</div>
+        <textarea class="answer-input" rows="2" placeholder="請用上方句型寫出完整句子…">${val}</textarea>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; align-items:center;">
+          <button class="btn btn-primary btn-sm btn-check-g">檢查參考答案</button>
+          <button class="btn btn-sm ${isDone ? "btn-success" : ""} btn-done-g">${isDone ? "✅ 已掌握" : "標記已掌握"}</button>
+          <button class="btn btn-star btn-sm ${state.starred[q.id] ? "starred" : ""} btn-star-g">${state.starred[q.id] ? "⭐ 已標記難題" : "⭐ 標記難題"}</button>
+        </div>
+        <div class="model-answer">
+          <div><strong>參考答案：</strong>${q.ans}</div>
+          <div style="font-size:0.85rem; color:var(--text-muted); margin-top:4px;">💡 檢查重點：${q.tip}</div>
+        </div>
+      `;
+      qDiv.querySelector("textarea").addEventListener("input", (e) => {
+        state.s3Answers[q.id] = e.target.value;
+        saveState();
+      });
+      qDiv.querySelector(".btn-check-g").addEventListener("click", () => {
+        qDiv.querySelector(".model-answer").classList.toggle("show");
+      });
+      qDiv.querySelector(".btn-done-g").addEventListener("click", () => {
+        state.s3Done[q.id] = !state.s3Done[q.id];
+        saveState();
+        renderStage3();
+      });
+      qDiv.querySelector(".btn-star-g").addEventListener("click", () => {
+        state.starred[q.id] = !state.starred[q.id];
+        saveState();
+        renderStage3();
+      });
+      card.appendChild(qDiv);
+    });
+    container.appendChild(card);
+  });
+
+  if (!anyRendered) {
+    container.innerHTML = `<div class="card" style="color:var(--text-muted);">目前沒有標記的文法難題。</div>`;
+  }
+}
+
+document.querySelectorAll("#s3-filters .filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#s3-filters .filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.s3Filter = btn.dataset.filter;
+    renderStage3();
+  });
+});
+
+// ==================== STAGE 4: READING ====================
+function renderStage4() {
+  const container = document.getElementById("s4-container");
+  const data = READING_LESSONS[state.s4Lesson];
+  container.innerHTML = "";
+
+  const card = document.createElement("div");
+  card.className = "card";
+  card.innerHTML = `
+    <h2 style="margin-top:0; font-size:1.15rem; color:var(--primary-dark);">${data.title}</h2>
+    <div class="reading-text">${data.passage}</div>
+  `;
+
+  data.questions.forEach(q => {
+    const qDiv = document.createElement("div");
+    qDiv.className = "q-block";
+    const val = state.s4Answers[q.id] || "";
+    const isDone = !!state.s4Done[q.id];
+    qDiv.innerHTML = `
+      <div class="q-prompt">${q.q}</div>
+      <textarea class="answer-input" rows="2" placeholder="根據短文內容寫出你的答案…">${val}</textarea>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+        <button class="btn btn-primary btn-sm btn-check-r">檢查答案</button>
+        <button class="btn btn-sm ${isDone ? "btn-success" : ""} btn-done-r">${isDone ? "✅ 已核對" : "標記已核對"}</button>
+        <button class="btn btn-star btn-sm ${state.starred[q.id] ? "starred" : ""} btn-star-r">${state.starred[q.id] ? "⭐ 已標記難題" : "⭐ 標記難題"}</button>
+      </div>
+      <div class="model-answer">
+        <div><strong>參考答案：</strong>${q.ans}</div>
+        <div style="font-size:0.85rem; color:var(--text-muted); margin-top:4px;">📌 出處：${q.note}</div>
+      </div>
+    `;
+    qDiv.querySelector("textarea").addEventListener("input", (e) => {
+      state.s4Answers[q.id] = e.target.value;
+      saveState();
+    });
+    qDiv.querySelector(".btn-check-r").addEventListener("click", () => {
+      qDiv.querySelector(".model-answer").classList.toggle("show");
+    });
+    qDiv.querySelector(".btn-done-r").addEventListener("click", () => {
+      state.s4Done[q.id] = !state.s4Done[q.id];
+      saveState();
+      renderStage4();
+    });
+    qDiv.querySelector(".btn-star-r").addEventListener("click", () => {
+      state.starred[q.id] = !state.starred[q.id];
+      saveState();
+      renderStage4();
+    });
+    card.appendChild(qDiv);
+  });
+
+  container.appendChild(card);
+}
+
+document.querySelectorAll("#s4-filters .filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#s4-filters .filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.s4Lesson = btn.dataset.filter;
+    renderStage4();
+  });
+});
+
+// ==================== REVIEW MODAL ====================
+document.getElementById("btnOpenReview").addEventListener("click", () => {
+  const body = document.getElementById("reviewModalBody");
+  const ids = new Set(getReviewItemIds());
+  if (ids.size === 0) {
+    body.innerHTML = `<p style="color:var(--text-muted);">目前沒有標記的難題或錯題。學生在練習時可點擊「⭐ 標記難題」，老師就能在這裡統一投影講解！</p>`;
+  } else {
+    let html = "";
+    const hItems = HANZI_WORDS.filter(w => ids.has(w.id));
+    if (hItems.length) {
+      html += `<h3>✍️ 第一階段：漢字難題 (${hItems.length})</h3><ul>`;
+      hItems.forEach(w => { html += `<li><span class="lesson-tag ${w.lesson.toLowerCase()}">${w.lesson}</span> <strong>${w.word}</strong> (${w.pinyin}) — ${w.hint}</li>`; });
+      html += `</ul>`;
+    }
+    const cItems = [];
+    Object.entries(CLOZE_SETS).forEach(([l, d]) => d.items.forEach(it => { if (ids.has(it.id)) cItems.push({ ...it, lesson:l }); }));
+    if (cItems.length) {
+      html += `<h3>🧩 第二階段：選詞填空難題 (${cItems.length})</h3><ul>`;
+      cItems.forEach(it => { html += `<li><span class="lesson-tag ${it.lesson.toLowerCase()}">${it.lesson}</span> ${it.before}<strong style="color:var(--primary-dark);">【${it.answer}】</strong>${it.after}</li>`; });
+      html += `</ul>`;
+    }
+    const gItems = [];
+    GRAMMAR_GROUPS.forEach(g => g.questions.forEach(q => { if (ids.has(q.id)) gItems.push({ ...q, pattern:g.pattern, lesson:g.lesson }); }));
+    if (gItems.length) {
+      html += `<h3>💬 第三階段：文法問答難題 (${gItems.length})</h3><ul>`;
+      gItems.forEach(q => { html += `<li><span class="lesson-tag ${q.lesson.toLowerCase()}">${q.lesson}</span> <strong>[${q.pattern}]</strong> ${q.q}<br><span style="color:var(--primary-dark);">參考答案：${q.ans}</span></li>`; });
+      html += `</ul>`;
+    }
+    const rItems = [];
+    Object.entries(READING_LESSONS).forEach(([l, d]) => d.questions.forEach(q => { if (ids.has(q.id)) rItems.push({ ...q, lesson:l }); }));
+    if (rItems.length) {
+      html += `<h3>📖 第四階段：閱讀問答難題 (${rItems.length})</h3><ul>`;
+      rItems.forEach(q => { html += `<li><span class="lesson-tag ${q.lesson.toLowerCase()}">${q.lesson}</span> ${q.q}<br><span style="color:var(--primary-dark);">參考答案：${q.ans}</span></li>`; });
+      html += `</ul>`;
+    }
+    body.innerHTML = html;
+  }
+  document.getElementById("reviewModal").classList.add("open");
+});
+
+document.getElementById("btnCloseReview").addEventListener("click", () => {
+  document.getElementById("reviewModal").classList.remove("open");
+});
+document.getElementById("reviewModal").addEventListener("click", (e) => {
+  if (e.target.id === "reviewModal") document.getElementById("reviewModal").classList.remove("open");
+});
+
+// ==================== INIT ====================
+loadState();
+renderStage1();
+renderStage2();
+renderStage3();
+renderStage4();
+updateAllStats();
+</script>
+</body>
+</html>
