@@ -96,10 +96,10 @@
       margin: 18px auto 0;
       padding: 0 20px;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: 10px;
     }
-    @media (max-width: 760px) {
+    @media (max-width: 900px) {
       .stage-nav { grid-template-columns: repeat(2, 1fr); }
     }
     .stage-tab {
@@ -656,6 +656,13 @@
       </div>
       <div class="stage-tab-title">📖 閱讀理解問答</div>
     </button>
+    <button class="stage-tab" data-stage="5">
+      <div class="stage-tab-top">
+        <span>期末總測驗</span>
+        <span class="pill" id="stat-s5">0 / 100</span>
+      </div>
+      <div class="stage-tab-title">📝 期末模擬考</div>
+    </button>
   </nav>
 
   <main class="container">
@@ -785,9 +792,27 @@
       <div id="s4-container"></div>
     </section>
 
+    <!-- STAGE 5: MOCK EXAM -->
+    <section id="stage-5" class="stage-panel hidden">
+      <div class="card" style="background:linear-gradient(135deg,#f0fdfa,#fff); border-color:#99f6e4;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+          <div>
+            <h2 style="margin:0 0 4px; font-size:1.2rem; color:var(--primary-dark);">📝 今日臺灣 L4–L6 期末模擬考（滿分 100 分）</h2>
+            <div style="font-size:0.9rem; color:var(--text-muted);">第一、二大題交卷後自動計分；第三、四大題可對照參考答案自評得分。</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <div style="font-size:1.25rem; font-weight:800; color:var(--primary-dark);" id="s5-score-display">目前得分：0 / 100</div>
+            <button class="btn btn-primary" id="s5-submit">✅ 交卷批改</button>
+            <button class="btn" id="s5-reset">🔄 重寫模擬考</button>
+          </div>
+        </div>
+      </div>
+      <div id="s5-container"></div>
+    </section>
+
     <div class="stage-pager" id="stagePager">
       <button class="btn" id="pagerPrev">⬅️ 上一階段</button>
-      <span style="font-weight:700; color:var(--text-muted);" id="pagerLabel">第 1 頁 / 共 4 頁</span>
+      <span style="font-weight:700; color:var(--text-muted);" id="pagerLabel">第 1 頁 / 共 5 頁</span>
       <button class="btn btn-primary" id="pagerNext">下一階段 ➡️</button>
     </div>
   </main>
@@ -1042,6 +1067,72 @@ const READING_LESSONS = {
   }
 };
 
+const MOCK_EXAM = {
+  hanzi: [
+    { id:"m1_1", lesson:"L4", pinyin:"jīhū", answer:"幾乎" },
+    { id:"m1_2", lesson:"L4", pinyin:"jiǎngjiù", answer:"講究" },
+    { id:"m1_3", lesson:"L4", pinyin:"wǔhuā-bāmén", answer:"五花八門" },
+    { id:"m1_4", lesson:"L5", pinyin:"guānniàn", answer:"觀念" },
+    { id:"m1_5", lesson:"L5", pinyin:"qīnqī", answer:"親戚" },
+    { id:"m1_6", lesson:"L5", pinyin:"bǎoshǒu", answer:"保守" },
+    { id:"m1_7", lesson:"L5", pinyin:"yīnrén'éryì", answer:"因人而異" },
+    { id:"m1_8", lesson:"L6", pinyin:"qílóu", answer:"騎樓" },
+    { id:"m1_9", lesson:"L6", pinyin:"zūnshǒu", answer:"遵守" },
+    { id:"m1_10", lesson:"L6", pinyin:"gǎishàn", answer:"改善" }
+  ],
+  clozeBank: ["必備", "享受", "古色古香", "實用", "積極", "尤其", "偏向", "悲劇", "蛇行", "塞車", "減少", "解決"],
+  cloze: [
+    { id:"m2_1", before:"下班時間主要道路常常", after:"，坐公車有時候比開車還快。", answer:"塞車" },
+    { id:"m2_2", before:"茶是中國人家庭", after:"的日常飲料，每天幾乎都會喝。", answer:"必備" },
+    { id:"m2_3", before:"婚前如果彼此缺少了解，結婚後有時會造成婚姻", after:"。", answer:"悲劇" },
+    { id:"m2_4", before:"這家茶藝館的佈置", after:"，很適合週末跟朋友來喝茶聊天。", answer:"古色古香" },
+    { id:"m2_5", before:"父母和親戚朋友都很", after:"地幫忙介紹合適的對象。", answer:"積極" },
+    { id:"m2_6", before:"台北街頭機車很多，常可以看到機車在汽車陣中", after:"，非常危險。", answer:"蛇行" },
+    { id:"m2_7", before:"這本隨身筆記本價格不貴，而且非常", after:"，每天都用得到。", answer:"實用" },
+    { id:"m2_8", before:"台灣有很多好吃的小吃，", after:"是夜市裡的蚵仔煎和珍珠奶茶。", answer:"尤其" },
+    { id:"m2_9", before:"雖然男女平等的口號很流行，但一般人的想法還是比較", after:"傳統。", answer:"偏向" },
+    { id:"m2_10", before:"在安靜的茶館裡慢慢品茶看書，對我來說是一種很大的", after:"。", answer:"享受" },
+    { id:"m2_11", before:"大家都遵守交通規則，才能有效", after:"車禍的發生。", answer:"減少" },
+    { id:"m2_12", before:"市民希望捷運和地下鐵的建設能從根本", after:"市區的交通問題。", answer:"解決" }
+  ],
+  grammar: [
+    { id:"m3_1", q:"1. 【S. 對……很講究】你挑餐廳或選食物的時候，對什麼很講究？", ans:"我挑餐廳的時候，<span class='hl'>對</span>食材的新鮮度和環境的衛生<span class='hl'>很講究</span>。（須含「對……很講究」）" },
+    { id:"m3_2", q:"2. 【各有各的】你跟你的朋友放假時都做一樣的事嗎？請說明。", ans:"不一樣，我們放假的時候<span class='hl'>各有各的</span>興趣和計畫。（可用「各有各的＋名詞」）" },
+    { id:"m3_3", q:"3. 【不論……（多Vs / A不A）】明天的期末考很難，你會放棄複習嗎？", ans:"<span class='hl'>不論</span>明天的期末考<span class='hl'>多難</span>，我都不會放棄複習。（須含「不論……都……」）" },
+    { id:"m3_4", q:"4. 【……，尤其是 N.】你這學期學中文覺得哪個部分最難？", ans:"我覺得這學期中文課的考試都很有挑戰性，<span class='hl'>尤其是</span>寫漢字。（須含「尤其是＋名詞」）" },
+    { id:"m3_5", q:"5. 【並不 / 並沒】有人說「台北的公車比捷運快」，你同意嗎？", ans:"我不同意，台北的公車<span class='hl'>並不</span>一定比捷運快，上下班時間常塞車。（須含「並不／並沒」）" },
+    { id:"m3_6", q:"6. 【非得……，才（能）……】如果你想在台北買到那家有名的早餐，該怎麼做？", ans:"如果你想買到那家有名的早餐，<span class='hl'>非得</span>早上七點以前去排隊，<span class='hl'>才</span>買得到。（須含「非得……才（能）……」）" },
+    { id:"m3_7", q:"7. 【主要是因為……，再加上……，於是……】昨天小華上課遲到了，請用他的兩個原因（睡過頭、路上塞車）說明結果。", ans:"昨天小華上課遲到，<span class='hl'>主要是因為</span>他早上睡過頭，<span class='hl'>再加上</span>出門後路上塞車，<span class='hl'>於是</span>上課遲到了。" }
+  ],
+  reading: [
+    {
+      title:"短文一（第四課：飲茶文化）",
+      passage:"茶是中國人家庭必備的傳統飲料。對許多人來說，喝茶不只是解渴，更是一種享受與藝術。懂得喝茶的人對泡茶的方式、時間、次數和茶具都很講究；選擇茶葉更是一門學問，因為種類五花八門，如紅茶、青茶、烏龍茶等。真正品茶的人絕不用茶袋，喜歡到古色古香的茶藝館品茶看書或與好友聊天。",
+      qs:[
+        { id:"m4_1", q:"1. 根據短文，為什麼說選擇茶葉是一門學問？", ans:"因為茶葉的種類五花八門（例如紅茶、青茶、烏龍茶等）。" },
+        { id:"m4_2", q:"2. 懂得喝茶的人在泡茶時重視哪些事情？他們通常去什麼地方品茶？", ans:"重視泡茶的方式、時間、次數和茶具；通常會去古色古香的茶藝館品茶看書或與好友聊天。" }
+      ]
+    },
+    {
+      title:"短文二（第五課：婚姻觀念）",
+      passage:"在舊式社會裡，人們的婚姻觀念比較保守，婚姻多由父母決定，子女的意見不受重視，男女婚前缺少交往，有時造成悲劇。現代社會中，男女可以自由談戀愛，也可以透過相親、團體活動或報上徵婚認識對象。雖然男女平等的口號流行，但一般人到底還是比較偏向傳統。至於婚禮習俗，方式因人而異，但一定得請親朋好友喝喜酒，客人也會包紅包祝福新人。",
+      qs:[
+        { id:"m4_3", q:"3. 現代人有哪些管道可以認識結婚對象？（請寫出至少兩種）", ans:"可以自由談戀愛，也可以透過相親、團體活動或報上徵婚認識對象。" },
+        { id:"m4_4", q:"4. 現代婚禮中，有哪兩項幾乎不變的傳統習俗？", ans:"一定得請親朋好友喝喜酒，而且客人會包紅包祝福新人（如「百年好合」、「早生貴子」）。" }
+      ]
+    },
+    {
+      title:"短文三（第六課：台北交通）",
+      passage:"走在台北街頭，常見汽車排成長龍、機車在車陣中蛇行，行人在騎樓下停放的機車和攤販中間步步慢行。上下班時主要道路塞車，市區停車不容易，公車常客滿，甚至連計程車也不見得叫得到。這主要是因為人口和車輛增加得太快，再加上有些駕駛和行人不遵守交通規則，情況越來越糟糕，因此人們常說「馬路如虎口」。市民希望地下鐵的建立能從根本改善交通、減少車禍。",
+      qs:[
+        { id:"m4_5", q:"5. 上下班時，台北出門搭車有哪些困難？（請寫出兩項）", ans:"主要道路塞車、市區停車不容易、公車常客滿，甚至連計程車也不見得叫得到。（任兩項皆可）" },
+        { id:"m4_6", q:"6. 台北交通擠亂的兩個主要原因是什麼？", ans:"主要是因為人口和車輛增加得太快，再加上有些駕駛和行人不遵守交通規則。" },
+        { id:"m4_7", q:"7. 「馬路如虎口」形容什麼？市民對未來有什麼期待？", ans:"形容台北街頭非常危險（走在馬路上像在老虎嘴邊一樣）；市民期待地下鐵能從根本改善交通、減少車禍並解決交通問題。" }
+      ]
+    }
+  ]
+};
+
 // ==================== STATE ====================
 const STORAGE_KEY = "taiwan_l4_l6_review_v1";
 let state = {
@@ -1059,6 +1150,9 @@ let state = {
   s4Lesson: "L4",
   s4Answers: {},    // { rq4_1: "..." }
   s4Done: {},       // { rq4_1: true }
+  s5Submitted: false,
+  s5Answers: {},    // { m1_1: "...", m2_1: "...", m3_1: "...", m4_1: "..." }
+  s5Scores: {},     // { m3_1: 4|2|0, m4_1: 4|2|0 }
   starred: {}       // { id: true }
 };
 
@@ -1096,8 +1190,27 @@ function updateAllStats() {
   const s4Count = Object.keys(state.s4Done).length;
   document.getElementById("stat-s4").textContent = `${s4Count} / 13`;
 
+  const s5Score = calcMockScore();
+  document.getElementById("stat-s5").textContent = `${s5Score} / 100`;
+  const s5Disp = document.getElementById("s5-score-display");
+  if (s5Disp) s5Disp.textContent = `目前得分：${s5Score} / 100`;
+
   const reviewIds = getReviewItemIds();
   document.getElementById("reviewCount").textContent = reviewIds.length;
+}
+
+function calcMockScore() {
+  let total = 0;
+  if (state.s5Submitted) {
+    MOCK_EXAM.hanzi.forEach(q => {
+      if ((state.s5Answers[q.id] || "").trim() === q.answer) total += 2;
+    });
+    MOCK_EXAM.cloze.forEach(q => {
+      if ((state.s5Answers[q.id] || "") === q.answer) total += 2;
+    });
+  }
+  Object.values(state.s5Scores || {}).forEach(v => { total += Number(v || 0); });
+  return total;
 }
 
 function getReviewItemIds() {
@@ -1118,14 +1231,14 @@ let s1ActiveCharIdx = 0;
 let s1StrokeStacks = []; // per-char array of ImageData snapshots for Undo
 
 function goToStage(num, updateHash = true) {
-  const n = Math.min(4, Math.max(1, Number(num) || 1));
+  const n = Math.min(5, Math.max(1, Number(num) || 1));
   state.stage = n;
   document.querySelectorAll(".stage-tab").forEach(t => t.classList.toggle("active", Number(t.dataset.stage) === n));
   document.querySelectorAll(".stage-panel").forEach(p => p.classList.add("hidden"));
   document.getElementById(`stage-${n}`).classList.remove("hidden");
-  document.getElementById("pagerLabel").textContent = `第 ${n} 頁 / 共 4 頁`;
+  document.getElementById("pagerLabel").textContent = `第 ${n} 頁 / 共 5 頁`;
   document.getElementById("pagerPrev").disabled = n === 1;
-  document.getElementById("pagerNext").disabled = n === 4;
+  document.getElementById("pagerNext").disabled = n === 5;
   if (updateHash && location.hash !== `#stage${n}`) {
     history.replaceState(null, "", `#stage${n}`);
   }
@@ -1139,7 +1252,7 @@ document.querySelectorAll(".stage-tab").forEach(btn => {
 document.getElementById("pagerPrev").addEventListener("click", () => goToStage(state.stage - 1));
 document.getElementById("pagerNext").addEventListener("click", () => goToStage(state.stage + 1));
 window.addEventListener("hashchange", () => {
-  const m = location.hash.match(/^#stage([1-4])$/);
+  const m = location.hash.match(/^#stage([1-5])$/);
   if (m) goToStage(Number(m[1]), false);
 });
 
@@ -1677,6 +1790,205 @@ document.querySelectorAll("#s4-filters .filter-btn").forEach(btn => {
   });
 });
 
+// ==================== STAGE 5: MOCK EXAM ====================
+function renderStage5() {
+  const container = document.getElementById("s5-container");
+  container.innerHTML = "";
+
+  // Part 1: Hanzi (20 pts)
+  const card1 = document.createElement("div");
+  card1.className = "card";
+  card1.innerHTML = `<h3 style="margin-top:0; color:var(--primary-dark);">一、看拼音寫漢字（20 分，每題 2 分）</h3>`;
+  MOCK_EXAM.hanzi.forEach((q, idx) => {
+    const val = state.s5Answers[q.id] || "";
+    const ok = state.s5Submitted && val.trim() === q.answer;
+    const wrong = state.s5Submitted && val.trim() !== q.answer;
+    const row = document.createElement("div");
+    row.className = "cloze-item" + (ok ? " correct" : wrong ? " wrong" : "");
+    row.innerHTML = `
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <strong>${idx + 1}.</strong>
+          <span class="lesson-tag ${q.lesson.toLowerCase()}">${q.lesson}</span>
+          <strong style="font-size:1.1rem; color:var(--primary-dark);">${q.pinyin}</strong>
+          <button class="btn btn-sm btn-speak-m" type="button">🔊</button>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex:1; max-width:280px;">
+          <input type="text" class="answer-input" placeholder="輸入漢字…" value="${val.replace(/"/g, '&quot;')}" />
+          <button class="btn btn-star btn-sm ${state.starred[q.id] ? "starred" : ""}" data-star="${q.id}">⭐</button>
+        </div>
+      </div>
+      ${state.s5Submitted ? `<div style="margin-top:6px; font-size:0.9rem; font-weight:700; color:${ok ? "var(--success)" : "var(--danger)"};">${ok ? "✅ +2 分" : `❌ 正確答案：${q.answer}`}</div>` : ""}
+    `;
+    row.querySelector("input").addEventListener("input", (e) => {
+      state.s5Answers[q.id] = e.target.value;
+      saveState();
+    });
+    row.querySelector(".btn-speak-m").addEventListener("click", () => {
+      if (!("speechSynthesis" in window)) return;
+      const u = new SpeechSynthesisUtterance(q.answer);
+      u.lang = "zh-TW";
+      u.rate = 0.85;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+    });
+    row.querySelector("[data-star]").addEventListener("click", () => {
+      state.starred[q.id] = !state.starred[q.id];
+      saveState();
+      renderStage5();
+    });
+    card1.appendChild(row);
+  });
+  container.appendChild(card1);
+
+  // Part 2: Cloze (24 pts)
+  const card2 = document.createElement("div");
+  card2.className = "card";
+  card2.innerHTML = `
+    <h3 style="margin-top:0; color:var(--primary-dark);">二、選詞填空（24 分，每題 2 分）</h3>
+    <div class="word-bank">${MOCK_EXAM.clozeBank.map(w => `<span class="bank-chip">${w}</span>`).join("")}</div>
+  `;
+  MOCK_EXAM.cloze.forEach((q, idx) => {
+    const val = state.s5Answers[q.id] || "";
+    const ok = state.s5Submitted && val === q.answer;
+    const wrong = state.s5Submitted && val !== q.answer;
+    const opts = [`<option value="">（請選擇）</option>`]
+      .concat(MOCK_EXAM.clozeBank.map(w => `<option value="${w}" ${val === w ? "selected" : ""}>${w}</option>`))
+      .join("");
+    const row = document.createElement("div");
+    row.className = "cloze-item" + (ok ? " correct" : wrong ? " wrong" : "");
+    row.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+        <div class="cloze-sentence" style="flex:1;">
+          <strong>${idx + 1}.</strong> ${q.before}<select class="cloze-select">${opts}</select>${q.after}
+        </div>
+        <button class="btn btn-star btn-sm ${state.starred[q.id] ? "starred" : ""}" data-star="${q.id}">⭐</button>
+      </div>
+      ${state.s5Submitted ? `<div style="margin-top:6px; font-size:0.9rem; font-weight:700; color:${ok ? "var(--success)" : "var(--danger)"};">${ok ? "✅ +2 分" : `❌ 正確答案：${q.answer}`}</div>` : ""}
+    `;
+    row.querySelector("select").addEventListener("change", (e) => {
+      state.s5Answers[q.id] = e.target.value;
+      saveState();
+    });
+    row.querySelector("[data-star]").addEventListener("click", () => {
+      state.starred[q.id] = !state.starred[q.id];
+      saveState();
+      renderStage5();
+    });
+    card2.appendChild(row);
+  });
+  container.appendChild(card2);
+
+  // Part 3: Grammar (28 pts)
+  const card3 = document.createElement("div");
+  card3.className = "card";
+  card3.innerHTML = `<h3 style="margin-top:0; color:var(--primary-dark);">三、請用指定文法回答問題（28 分，每題 4 分）</h3>`;
+  MOCK_EXAM.grammar.forEach(q => {
+    const val = state.s5Answers[q.id] || "";
+    const sc = state.s5Scores[q.id];
+    const blk = document.createElement("div");
+    blk.className = "q-block";
+    blk.innerHTML = `
+      <div class="q-prompt">${q.q}</div>
+      <textarea class="answer-input" rows="2" placeholder="請用指定文法寫出完整句子…">${val}</textarea>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; align-items:center;">
+        <button class="btn btn-primary btn-sm btn-ans">檢查參考答案</button>
+        <button class="btn btn-sm ${sc === 4 ? "btn-success" : ""}" data-sc="4">+4分</button>
+        <button class="btn btn-sm ${sc === 2 ? "btn-success" : ""}" data-sc="2">+2分</button>
+        <button class="btn btn-sm ${sc === 0 ? "btn-danger" : ""}" data-sc="0">0分</button>
+        <button class="btn btn-star btn-sm ${state.starred[q.id] ? "starred" : ""}" data-star="${q.id}">⭐ 難題</button>
+      </div>
+      <div class="model-answer ${state.s5Submitted ? "show" : ""}"><strong>參考答案：</strong>${q.ans}</div>
+    `;
+    blk.querySelector("textarea").addEventListener("input", (e) => {
+      state.s5Answers[q.id] = e.target.value;
+      saveState();
+    });
+    blk.querySelector(".btn-ans").addEventListener("click", () => {
+      blk.querySelector(".model-answer").classList.toggle("show");
+    });
+    blk.querySelectorAll("[data-sc]").forEach(b => {
+      b.addEventListener("click", () => {
+        state.s5Scores[q.id] = Number(b.dataset.sc);
+        saveState();
+        renderStage5();
+      });
+    });
+    blk.querySelector("[data-star]").addEventListener("click", () => {
+      state.starred[q.id] = !state.starred[q.id];
+      saveState();
+      renderStage5();
+    });
+    card3.appendChild(blk);
+  });
+  container.appendChild(card3);
+
+  // Part 4: Reading (28 pts)
+  const card4 = document.createElement("div");
+  card4.className = "card";
+  card4.innerHTML = `<h3 style="margin-top:0; color:var(--primary-dark);">四、閱讀短文並回答問題（28 分，每題 4 分）</h3>`;
+  MOCK_EXAM.reading.forEach(sec => {
+    const secDiv = document.createElement("div");
+    secDiv.innerHTML = `<h4 style="margin:12px 0 6px;">${sec.title}</h4><div class="reading-text">${sec.passage}</div>`;
+    sec.qs.forEach(q => {
+      const val = state.s5Answers[q.id] || "";
+      const sc = state.s5Scores[q.id];
+      const blk = document.createElement("div");
+      blk.className = "q-block";
+      blk.innerHTML = `
+        <div class="q-prompt">${q.q}</div>
+        <textarea class="answer-input" rows="2" placeholder="根據短文寫出答案…">${val}</textarea>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; align-items:center;">
+          <button class="btn btn-primary btn-sm btn-ans">檢查參考答案</button>
+          <button class="btn btn-sm ${sc === 4 ? "btn-success" : ""}" data-sc="4">+4分</button>
+          <button class="btn btn-sm ${sc === 2 ? "btn-success" : ""}" data-sc="2">+2分</button>
+          <button class="btn btn-sm ${sc === 0 ? "btn-danger" : ""}" data-sc="0">0分</button>
+          <button class="btn btn-star btn-sm ${state.starred[q.id] ? "starred" : ""}" data-star="${q.id}">⭐ 難題</button>
+        </div>
+        <div class="model-answer ${state.s5Submitted ? "show" : ""}"><strong>參考答案：</strong>${q.ans}</div>
+      `;
+      blk.querySelector("textarea").addEventListener("input", (e) => {
+        state.s5Answers[q.id] = e.target.value;
+        saveState();
+      });
+      blk.querySelector(".btn-ans").addEventListener("click", () => {
+        blk.querySelector(".model-answer").classList.toggle("show");
+      });
+      blk.querySelectorAll("[data-sc]").forEach(b => {
+        b.addEventListener("click", () => {
+          state.s5Scores[q.id] = Number(b.dataset.sc);
+          saveState();
+          renderStage5();
+        });
+      });
+      blk.querySelector("[data-star]").addEventListener("click", () => {
+        state.starred[q.id] = !state.starred[q.id];
+        saveState();
+        renderStage5();
+      });
+      secDiv.appendChild(blk);
+    });
+    card4.appendChild(secDiv);
+  });
+  container.appendChild(card4);
+}
+
+document.getElementById("s5-submit").addEventListener("click", () => {
+  state.s5Submitted = true;
+  saveState();
+  renderStage5();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+document.getElementById("s5-reset").addEventListener("click", () => {
+  if (confirm("確定要清空模擬考的所有作答與分數嗎？")) {
+    state.s5Submitted = false;
+    state.s5Answers = {};
+    state.s5Scores = {};
+    saveState();
+    renderStage5();
+  }
+});
+
 // ==================== REVIEW MODAL ====================
 document.getElementById("btnOpenReview").addEventListener("click", () => {
   const body = document.getElementById("reviewModalBody");
@@ -1726,12 +2038,13 @@ document.getElementById("reviewModal").addEventListener("click", (e) => {
 
 // ==================== INIT ====================
 loadState();
-const hashMatch = location.hash.match(/^#stage([1-4])$/);
+const hashMatch = location.hash.match(/^#stage([1-5])$/);
 goToStage(hashMatch ? Number(hashMatch[1]) : state.stage, false);
 renderStage1();
 renderStage2();
 renderStage3();
 renderStage4();
+renderStage5();
 updateAllStats();
 </script>
 </body>
