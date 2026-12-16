@@ -473,6 +473,21 @@
       background: var(--primary-light);
       outline: 2px solid var(--primary);
     }
+    .cloze-select {
+      display: inline-block;
+      min-width: 120px;
+      padding: 4px 8px;
+      margin: 0 4px;
+      border: 1.5px solid var(--primary);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: #f0fdfa;
+      cursor: pointer;
+      vertical-align: baseline;
+    }
 
     /* Stage 3 & 4: Grammar & Reading */
     .pattern-header {
@@ -1460,11 +1475,14 @@ function renderStage2() {
     const div = document.createElement("div");
     div.className = "cloze-item" + (isCorrect ? " correct" : isWrong ? " wrong" : "");
 
-    const blankClass = "cloze-blank" + (activeBlankId === it.id ? " active-blank" : "");
+    const optionsHtml = [`<option value="">（請選擇）</option>`]
+      .concat(data.bank.map(w => `<option value="${w}" ${userVal === w ? "selected" : ""}>${w}</option>`))
+      .join("");
+
     div.innerHTML = `
       <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
         <div class="cloze-sentence" style="flex:1;">
-          <strong>${idx + 1}.</strong> ${it.before}<span class="${blankClass}" data-id="${it.id}">${userVal || "（點選填詞）"}</span>${it.after}
+          <strong>${idx + 1}.</strong> ${it.before}<select class="cloze-select" data-id="${it.id}" aria-label="第 ${idx + 1} 題選詞">${optionsHtml}</select>${it.after}
         </div>
         <button class="btn btn-star btn-sm ${state.starred[it.id] ? "starred" : ""}" data-star="${it.id}">
           ${state.starred[it.id] ? "⭐ 已標記" : "⭐ 難題"}
@@ -1477,8 +1495,9 @@ function renderStage2() {
         </div>
       ` : ""}
     `;
-    div.querySelector(".cloze-blank").addEventListener("click", () => {
-      activeBlankId = it.id;
+    div.querySelector(".cloze-select").addEventListener("change", (e) => {
+      state.s2Answers[it.id] = e.target.value;
+      saveState();
       renderStage2();
     });
     div.querySelector("[data-star]").addEventListener("click", () => {
