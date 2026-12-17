@@ -2,3 +2,5 @@
 .wrangler
 wrangler.jsonc
 .gitignore
+*.bak-*
+*.docx

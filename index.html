@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>今日臺灣 L4–L6 期末考四階段複習</title>
+  <title>今日臺灣 L4–L6 期末考六階段複習</title>
   <style>
     :root {
       --bg: #f7f5f0;
@@ -96,7 +96,7 @@
       margin: 18px auto 0;
       padding: 0 20px;
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       gap: 10px;
     }
     @media (max-width: 900px) {
@@ -606,6 +606,49 @@
       overflow-y: auto;
     }
 
+    /* 階段最下方的按鈕：做完本階段才換階段 */
+    .stage-pager { background: var(--surface-alt); border-radius: var(--radius); padding: 12px; border-top: none; }
+    .stage-pager .btn { font-size: 0.85rem; }
+
+    /* 第六階段：一分半朗讀計時 */
+    .s6-timer-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    .s6-clock { font-size: 3rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--primary-dark); line-height: 1.1; }
+    .s6-clock.warn { color: var(--accent); }
+    .s6-clock.danger { color: var(--danger); }
+    .s6-clock.done { color: var(--success); }
+    .s6-badge { display: inline-block; margin-top: 4px; padding: 2px 10px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; background: var(--surface-alt); color: var(--text-muted); }
+    .s6-badge.warn { background: var(--accent-light); color: var(--accent); }
+    .s6-badge.danger { background: var(--danger-light); color: var(--danger); }
+    .s6-badge.done { background: var(--success-light); color: var(--success); }
+    .s6-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .s6-track { height: 10px; background: var(--surface-alt); border-radius: 999px; overflow: hidden; margin: 14px 0 10px; }
+    .s6-fill { height: 100%; width: 100%; background: var(--primary); transition: width .2s linear; }
+    .s6-fill.warn { background: var(--accent); }
+    .s6-fill.danger { background: var(--danger); }
+    .s6-sub, .s6-readbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-size: 0.92rem; }
+    .s6-readbar { margin: 14px 0 6px; }
+    .s6-sub select, .s6-readbar select { font: inherit; padding: 4px 6px; border-radius: 8px; border: 1px solid var(--border); }
+    .s6-result { display: none; margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: var(--success-light); }
+    .s6-result.show { display: block; }
+    .s6-result.overtime { background: var(--accent-light); }
+    .s6-legend { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px; }
+    .s6-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+    .s6-head h2 { margin: 0; font-size: 1.15rem; color: var(--primary-dark); }
+    .s6-head span { color: var(--text-muted); font-size: 0.9rem; }
+    .s6-text { --s6fs: 30px; font-family: var(--font-kai); }
+    .s6-text p { font-size: var(--s6fs); line-height: 2.4; margin: 0 0 10px; text-indent: 2em; }
+    .s6-text .s { cursor: pointer; border-radius: 6px; }
+    .s6-text .s.on { background: var(--accent-light); }
+    .s6-text .c { position: relative; display: inline-block; text-indent: 0; line-height: 1.1; }
+    .s6-text .t { position: absolute; left: 0; right: 0; top: -.28em; text-align: center; font-family: Arial, "Segoe UI", sans-serif;
+      font-size: .78em; line-height: 1; color: var(--primary); font-weight: bold; pointer-events: none; }
+    .s6-text.hide-tones .t { visibility: hidden; }
+    .s6-text .c.chg, .s6-text .c.chg .t { color: #d9480f; }
+    .s6-history ol, #s6-history ol { margin: 0; padding-left: 1.4em; line-height: 1.9; }
+    @media (max-width: 640px) {
+      .s6-clock { font-size: 2.4rem; }
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -662,6 +705,13 @@
         <span class="pill" id="stat-s5">0 / 100</span>
       </div>
       <div class="stage-tab-title">📝 期末模擬考</div>
+    </button>
+    <button class="stage-tab" data-stage="6">
+      <div class="stage-tab-top">
+        <span>第六階段</span>
+        <span class="pill" id="stat-s6">0 / 3</span>
+      </div>
+      <div class="stage-tab-title">⏱️ 一分半朗讀計時</div>
     </button>
   </nav>
 
@@ -810,12 +860,66 @@
       <div id="s5-container"></div>
     </section>
 
+    <!-- STAGE 6: 一分半朗讀計時（課文、聲調、語音讀自讀寫課網站 duxie-lesson-readings） -->
+    <section id="stage-6" class="stage-panel hidden">
+      <div class="filter-bar">
+        <div class="filter-group" id="s6-filters"></div>
+      </div>
+      <div class="card s6-timer">
+        <div class="s6-timer-row">
+          <div>
+            <div class="s6-clock" id="s6-clock">01:30</div>
+            <span class="s6-badge" id="s6-badge">準備就緒</span>
+          </div>
+          <div class="s6-actions">
+            <button class="btn btn-primary" id="s6-start">▶ 開始計時</button>
+            <button class="btn btn-success" id="s6-finish" disabled>✓ 我念完了</button>
+            <button class="btn" id="s6-reset">↺ 重設</button>
+          </div>
+        </div>
+        <div class="s6-track"><div class="s6-fill" id="s6-fill"></div></div>
+        <div class="s6-sub">
+          <label>計時模式
+            <select id="s6-mode">
+              <option value="90" selected>倒數 1 分 30 秒（90 秒）</option>
+              <option value="60">倒數 1 分鐘（60 秒）</option>
+              <option value="120">倒數 2 分鐘（120 秒）</option>
+              <option value="0">正數計時（不限時）</option>
+            </select>
+          </label>
+          <label><input type="checkbox" id="s6-sound" checked> 🔔 時間到提示音</label>
+          <span style="color:var(--text-muted);">建議語速：約 130–160 字/分鐘</span>
+        </div>
+        <div class="s6-result" id="s6-result"></div>
+      </div>
+      <div class="s6-readbar">
+        <button class="btn" id="s6-demo">🔊 聽這段範讀</button>
+        <label>語音
+          <select id="s6-voice"><option value="female">女聲</option><option value="male">男聲</option></select>
+        </label>
+        <label><input type="checkbox" id="s6-show" checked> 顯示聲調</label>
+        <label><input type="checkbox" id="s6-sandhi"> 標變調</label>
+        <label>字級 <input type="range" id="s6-fs" min="20" max="46" value="30"></label>
+      </div>
+      <div class="s6-legend">預設顯示本調；<span style="color:#d9480f;font-weight:bold">橘紅色</span>的字說話時會變調（一、不、連續三聲），勾選「標變調」可看變調後的聲調。點任一句可單句朗讀。</div>
+      <div class="card">
+        <div class="s6-head"><h2 id="s6-title"></h2><span id="s6-info"></span></div>
+        <div id="s6-text" class="s6-text"></div>
+      </div>
+      <div class="card">
+        <div class="s6-head"><h3 style="margin:0;">本課練習紀錄</h3><button class="btn btn-sm" id="s6-clear">清除本課紀錄</button></div>
+        <div id="s6-history"></div>
+      </div>
+    </section>
+
     <div class="stage-pager" id="stagePager">
       <button class="btn" id="pagerPrev">⬅️ 上一階段</button>
-      <span style="font-weight:700; color:var(--text-muted);" id="pagerLabel">第 1 頁 / 共 5 頁</span>
+      <span style="font-weight:700; color:var(--text-muted);" id="pagerLabel">第 1 階段 / 共 6 階段</span>
       <button class="btn btn-primary" id="pagerNext">下一階段 ➡️</button>
     </div>
   </main>
+
+  <footer style="text-align:center; color:var(--text-muted); font-size:0.85rem; padding:0 0 28px;">劉欣怡與AI協作</footer>
 
   <!-- REVIEW MODAL -->
   <div class="modal-backdrop" id="reviewModal">
@@ -1195,6 +1299,9 @@ function updateAllStats() {
   const s5Disp = document.getElementById("s5-score-display");
   if (s5Disp) s5Disp.textContent = `目前得分：${s5Score} / 100`;
 
+  const s6El = document.getElementById("stat-s6");
+  if (s6El && typeof s6DoneCount === "function") s6El.textContent = `${s6DoneCount()} / 3`;
+
   const reviewIds = getReviewItemIds();
   document.getElementById("reviewCount").textContent = reviewIds.length;
 }
@@ -1230,15 +1337,52 @@ let s1SingleMode = window.innerWidth <= 640;
 let s1ActiveCharIdx = 0;
 let s1StrokeStacks = []; // per-char array of ImageData snapshots for Undo
 
+const STAGE_COUNT = 6;
+const STAGE_NAMES = ["漢字聽寫", "選詞填空", "用文法回答", "閱讀理解", "期末模擬考", "朗讀計時"];
+const LESSON_NAMES = { L4: "第四課", L5: "第五課", L6: "第六課" };
+
+// 頁面最下方的按鈕：本階段還沒做完時是「下一詞／下一課」，做到最後一個才變成「下一階段」
+function pagerContext() {
+  const n = state.stage;
+  if (n === 1) {
+    const len = getFilteredHanzi().length, i = state.s1Index || 0;
+    return { unit: "詞", i, len, go: k => { state.s1Index = k; renderStage1(); document.getElementById("s1-workspace").scrollIntoView({ behavior: "smooth" }); } };
+  }
+  const fid = { 2: "s2-filters", 4: "s4-filters", 6: "s6-filters" }[n];
+  if (fid) {
+    const btns = [...document.querySelectorAll(`#${fid} .filter-btn`)];
+    const i = btns.findIndex(b => b.classList.contains("active"));
+    return { unit: "課", i, len: btns.length, names: btns.map(b => LESSON_NAMES[b.dataset.filter] || ""),
+      go: k => { btns[k].click(); setTimeout(updatePager, 0); document.getElementById(`stage-${n}`).scrollIntoView({ behavior: "smooth" }); } };
+  }
+  return null; // 第三、五階段：題目全部列在同一頁，按鈕本來就在最後一題下面
+}
+function updatePager() {
+  const n = state.stage, c = pagerContext();
+  const prev = document.getElementById("pagerPrev"), next = document.getElementById("pagerNext"), lab = document.getElementById("pagerLabel");
+  const hasPrevItem = c && c.i > 0, hasNextItem = c && c.i >= 0 && c.i < c.len - 1;
+  const itemName = k => c.unit === "課" ? `${c.names[k] || ""}` : "";
+  prev.textContent = hasPrevItem ? `⬅️ 上一${c.unit}${itemName(c.i - 1) ? "：" + itemName(c.i - 1) : ""}` : (n > 1 ? `⬅️ 回到${STAGE_NAMES[n - 2]}` : "⬅️ 上一詞");
+  prev.disabled = !hasPrevItem && n === 1;
+  next.textContent = hasNextItem ? `下一${c.unit}${itemName(c.i + 1) ? "：" + itemName(c.i + 1) : ""} ➡️` : (n < STAGE_COUNT ? `${c ? "本階段完成，" : ""}下一階段：${STAGE_NAMES[n]} ➡️` : "全部階段完成 🎉");
+  next.disabled = !hasNextItem && n === STAGE_COUNT;
+  lab.textContent = c && c.len ? `第 ${n} 階段・第 ${c.i + 1} ${c.unit === "詞" ? "詞" : "課"} / 共 ${c.len} ${c.unit === "詞" ? "詞" : "課"}` : `第 ${n} 階段 / 共 ${STAGE_COUNT} 階段`;
+  next.dataset.mode = hasNextItem ? "item" : "stage";
+  prev.dataset.mode = hasPrevItem ? "item" : "stage";
+}
+document.addEventListener("click", e => {
+  if (e.target.closest("#s1-prev, #s1-next, #s1-filters .filter-btn, #s2-filters .filter-btn, #s4-filters .filter-btn, #s6-filters .filter-btn")) setTimeout(updatePager, 0);
+});
+document.addEventListener("change", e => { if (e.target.id === "s1-mobile-select") setTimeout(updatePager, 0); });
+
 function goToStage(num, updateHash = true) {
-  const n = Math.min(5, Math.max(1, Number(num) || 1));
+  const n = Math.min(STAGE_COUNT, Math.max(1, Number(num) || 1));
   state.stage = n;
   document.querySelectorAll(".stage-tab").forEach(t => t.classList.toggle("active", Number(t.dataset.stage) === n));
   document.querySelectorAll(".stage-panel").forEach(p => p.classList.add("hidden"));
   document.getElementById(`stage-${n}`).classList.remove("hidden");
-  document.getElementById("pagerLabel").textContent = `第 ${n} 頁 / 共 5 頁`;
-  document.getElementById("pagerPrev").disabled = n === 1;
-  document.getElementById("pagerNext").disabled = n === 5;
+  if (n !== 6 && window.s6Stop) window.s6Stop();
+  updatePager();
   if (updateHash && location.hash !== `#stage${n}`) {
     history.replaceState(null, "", `#stage${n}`);
   }
@@ -1249,10 +1393,18 @@ function goToStage(num, updateHash = true) {
 document.querySelectorAll(".stage-tab").forEach(btn => {
   btn.addEventListener("click", () => goToStage(btn.dataset.stage));
 });
-document.getElementById("pagerPrev").addEventListener("click", () => goToStage(state.stage - 1));
-document.getElementById("pagerNext").addEventListener("click", () => goToStage(state.stage + 1));
+document.getElementById("pagerPrev").addEventListener("click", () => {
+  const c = pagerContext();
+  if (c && c.i > 0) c.go(c.i - 1); else goToStage(state.stage - 1);
+  updatePager();
+});
+document.getElementById("pagerNext").addEventListener("click", () => {
+  const c = pagerContext();
+  if (c && c.i >= 0 && c.i < c.len - 1) c.go(c.i + 1); else goToStage(state.stage + 1);
+  updatePager();
+});
 window.addEventListener("hashchange", () => {
-  const m = location.hash.match(/^#stage([1-5])$/);
+  const m = location.hash.match(/^#stage([1-6])$/);
   if (m) goToStage(Number(m[1]), false);
 });
 
@@ -1263,6 +1415,7 @@ document.getElementById("btnProjector").addEventListener("click", () => {
 document.getElementById("btnReset").addEventListener("click", () => {
   if (confirm("確定要清除所有作答紀錄與難題標記嗎？")) {
     localStorage.removeItem(STORAGE_KEY);
+    Object.keys(localStorage).filter(k => k.startsWith("l4l6_timer_")).forEach(k => localStorage.removeItem(k));
     location.reload();
   }
 });
@@ -2036,16 +2189,294 @@ document.getElementById("reviewModal").addEventListener("click", (e) => {
   if (e.target.id === "reviewModal") document.getElementById("reviewModal").classList.remove("open");
 });
 
+// ==================== STAGE 6: 一分半朗讀計時 ====================
+// 課文、聲調（本調＋變調碼）、範讀語音都讀自讀寫課網站，那邊改聲調，這裡會自動跟著更新。
+const S6_BASE = "https://newwineteach.github.io/duxie-lesson-readings/";
+const S6_EXCERPTS = {
+  4: { paraIndices: [0, 1], label: "第 1–2 段" },
+  5: { paraIndices: [0, 1], label: "第 1–2 段" },
+  6: { paraIndices: [0], label: "第 1 段" }
+};
+const S6_MARK = { 0: "˙", 1: "¯", 2: "´", 3: "ˇ", 4: "`" };
+const S6_SAY = s => s.replace(/瞭/g, "了").replace(/爲/g, "為").replace(/裏/g, "裡");
+let s6Lessons = [];      // [{lesson, cfg}]
+let s6Cur = 0;
+let s6Sents = [];
+let s6Target = 90, s6State = "idle", s6Elapsed = 0, s6Last = 0, s6Raf = null, s6Alarm = false;
+const s6Audio = new Audio();
+let s6Token = 0, s6Playing = false;
+
+function s6Parse(sent) {
+  // 字後第一碼＝本調；第二碼（若有）＝變調後的聲調
+  const t = [];
+  for (let i = 0; i < sent.length; i++) {
+    const ch = sent[i], nx = sent[i + 1];
+    if (nx !== undefined && /[0-4]/.test(nx)) {
+      const o = { ch, tone: +nx }; i++;
+      if (sent[i + 1] !== undefined && /[0-4]/.test(sent[i + 1])) { o.sd = +sent[i + 1]; i++; }
+      t.push(o);
+    } else t.push({ ch, tone: null });
+  }
+  return t;
+}
+function s6Sandhi(tokens) {
+  const NUM = "〇零一二三四五六七八九十百千萬";
+  return tokens.map((x, i) => {
+    if (x.tone === null) return null;
+    if (x.sd !== undefined) return x.sd;
+    const nx = tokens[i + 1], pv = tokens[i - 1];
+    if (!nx || nx.tone === null) return x.tone;
+    if (x.ch === "一" && x.tone === 1) {
+      if ((pv && (NUM.includes(pv.ch) || "第統唯".includes(pv.ch))) || NUM.includes(nx.ch)) return 1;
+      if (nx.ch === "個" || nx.tone === 4) return 2;
+      return nx.tone >= 1 ? 4 : 1;
+    }
+    if (x.ch === "不" && x.tone === 4 && nx.tone === 4) return 2;
+    return x.tone;
+  });
+}
+function s6Count(lesson, cfg) {
+  let n = 0;
+  cfg.paraIndices.forEach(pi => (lesson.paras[pi] || []).forEach(s => {
+    const m = s.replace(/[0-4]/g, "").match(/[一-鿿]/g); if (m) n += m.length;
+  }));
+  return n;
+}
+function s6Fmt(sec) {
+  const s = Math.max(0, Math.round(sec));
+  return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+}
+function s6Key(no) { return `l4l6_timer_L${no}`; }
+function s6Records(no) { try { return JSON.parse(localStorage.getItem(s6Key(no)) || "[]"); } catch (e) { return []; } }
+function s6DoneCount() {
+  // 第六階段進度：在目標時間內念完的課數
+  return [4, 5, 6].filter(no => s6Records(no).some(r => r.ok)).length;
+}
+
+function s6Chime() {
+  if (!document.getElementById("s6-sound").checked) return;
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    [523.25, 659.25, 783.99].forEach((f, k) => {
+      const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + k * 0.16;
+      o.type = "sine"; o.frequency.value = f;
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.exponentialRampToValueAtTime(0.18, t + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
+      o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.46);
+    });
+  } catch (e) {}
+}
+
+function s6UpdateTimer() {
+  const clock = document.getElementById("s6-clock"), badge = document.getElementById("s6-badge"), fill = document.getElementById("s6-fill");
+  const startBtn = document.getElementById("s6-start"), finBtn = document.getElementById("s6-finish");
+  const el = s6Elapsed / 1000;
+  clock.className = "s6-clock"; badge.className = "s6-badge"; fill.className = "s6-fill";
+  const idleText = s6State === "paused" ? "已暫停" : "準備就緒";
+  if (s6Target > 0) {
+    const remain = s6Target - el;
+    if (remain <= 0) {
+      clock.textContent = "00:00"; fill.style.width = "0%";
+      if (s6State === "running") {
+        if (!s6Alarm) { s6Alarm = true; s6Chime(); }
+        clock.classList.add("danger"); badge.classList.add("danger"); fill.classList.add("danger");
+        badge.textContent = `時間到！已超過 ${s6Fmt(-remain)}`;
+      } else if (s6State === "finished") { clock.classList.add("done"); badge.classList.add("done"); badge.textContent = "已完成"; }
+      else badge.textContent = idleText;
+    } else {
+      clock.textContent = s6Fmt(Math.ceil(remain));
+      fill.style.width = Math.max(0, Math.min(100, remain / s6Target * 100)) + "%";
+      if (s6State === "running") {
+        if (remain <= 15) { clock.classList.add("warn"); badge.classList.add("warn"); fill.classList.add("warn"); badge.textContent = "最後 15 秒，加油！"; }
+        else badge.textContent = "計時中…";
+      } else if (s6State === "finished") { clock.classList.add("done"); badge.classList.add("done"); badge.textContent = "已完成"; }
+      else badge.textContent = idleText;
+    }
+  } else {
+    clock.textContent = s6Fmt(el);
+    fill.style.width = s6State === "idle" ? "0%" : "100%";
+    if (s6State === "running") badge.textContent = "正數計時中…";
+    else if (s6State === "finished") { clock.classList.add("done"); badge.classList.add("done"); badge.textContent = "已完成"; }
+    else badge.textContent = idleText;
+  }
+  startBtn.textContent = { running: "⏸ 暫停", paused: "▶ 繼續", finished: "▶ 再練一次" }[s6State] || "▶ 開始計時";
+  finBtn.disabled = !(s6State === "running" || s6State === "paused");
+}
+function s6Tick(now) {
+  if (s6State !== "running") return;
+  s6Elapsed += now - s6Last; s6Last = now;
+  s6UpdateTimer();
+  s6Raf = requestAnimationFrame(s6Tick);
+}
+function s6ResetTimer() {
+  cancelAnimationFrame(s6Raf);
+  s6State = "idle"; s6Elapsed = 0; s6Alarm = false;
+  const r = document.getElementById("s6-result"); r.className = "s6-result"; r.textContent = "";
+  s6UpdateTimer();
+}
+
+function s6StopDemo() {
+  s6Token++;
+  s6Audio.onended = s6Audio.onerror = null;
+  s6Audio.pause();
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  s6Playing = false;
+  s6Sents.forEach(s => s.el.classList.remove("on"));
+  document.getElementById("s6-demo").textContent = "🔊 聽這段範讀";
+}
+window.s6Stop = () => { s6StopDemo(); if (s6State === "running") { cancelAnimationFrame(s6Raf); s6State = "paused"; s6UpdateTimer(); } };
+
+// 從第 from 句開始念；only=true 時只念這一句
+function s6Play(from, only) {
+  s6StopDemo();
+  const cur = s6Lessons[s6Cur]; if (!cur) return;
+  const my = ++s6Token; let k = from;
+  s6Playing = true;
+  document.getElementById("s6-demo").textContent = "■ 停止範讀";
+  const next = () => {
+    if (my !== s6Token) return;
+    if (k >= s6Sents.length || (only && k > from)) { s6StopDemo(); return; }
+    const it = s6Sents[k++];
+    let ended = false, fb = false;
+    const finish = () => { if (my !== s6Token || ended) return; ended = true; setTimeout(next, 220); };
+    s6Sents.forEach(s => s.el.classList.remove("on"));
+    it.el.classList.add("on");
+    s6Audio.onended = () => { if (!fb) finish(); };
+    s6Audio.onerror = () => {
+      if (my !== s6Token || ended || fb) return;
+      fb = true;
+      if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) { finish(); return; }
+      const u = new SpeechSynthesisUtterance(S6_SAY(it.plain));
+      u.lang = "zh-TW"; u.rate = 0.95; u.onend = finish; u.onerror = finish;
+      speechSynthesis.speak(u);
+    };
+    const who = document.getElementById("s6-voice").value;
+    s6Audio.src = `${S6_BASE}${cur.lesson.audio}/${who}/${String(it.origIdx).padStart(2, "0")}.mp3`;
+    s6Audio.playbackRate = 0.95;
+    s6Audio.play().catch(() => { if (my === s6Token && !ended && s6Audio.onerror) s6Audio.onerror(); });
+  };
+  next();
+}
+
+function s6RenderTones() {
+  const on = document.getElementById("s6-sandhi").checked;
+  document.querySelectorAll("#s6-text .t").forEach(e => { e.textContent = S6_MARK[on ? e.dataset.s : e.dataset.b]; });
+}
+function s6RenderHistory() {
+  const cur = s6Lessons[s6Cur]; const box = document.getElementById("s6-history");
+  if (!cur) { box.innerHTML = ""; return; }
+  const list = s6Records(cur.lesson.no);
+  box.innerHTML = list.length
+    ? `<ol>${list.map(r => `<li>${r.stamp} — 用時 <strong>${s6Fmt(r.sec)}</strong>（${r.cpm} 字/分）${r.ok ? "✅" : "⏱️"}</li>`).join("")}</ol>`
+    : `<p style="color:var(--text-muted); margin:0;">尚未有練習紀錄。按「▶ 開始計時」開始朗讀，念完按「✓ 我念完了」就會記下成績。</p>`;
+}
+
+function s6Select(idx) {
+  s6StopDemo(); s6ResetTimer();
+  s6Cur = idx;
+  const { lesson, cfg } = s6Lessons[idx];
+  document.querySelectorAll("#s6-filters .filter-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
+  document.getElementById("s6-title").textContent = `第${["一","二","三","四","五","六","七"][lesson.no - 1]}課　${lesson.title}`;
+  document.getElementById("s6-info").textContent = `${cfg.label} · 共 ${s6Count(lesson, cfg)} 字`;
+  const offsets = []; let run = 0;
+  lesson.paras.forEach(p => { offsets.push(run); run += p.length; });
+  const box = document.getElementById("s6-text"); box.innerHTML = ""; s6Sents = [];
+  cfg.paraIndices.forEach(pi => {
+    const pEl = document.createElement("p");
+    (lesson.paras[pi] || []).forEach((sent, si) => {
+      const sp = document.createElement("span"); sp.className = "s";
+      const tk = s6Parse(sent), sd = s6Sandhi(tk);
+      sp.innerHTML = tk.map((x, i) => x.tone === null ? x.ch :
+        `<span class="c${sd[i] !== x.tone ? " chg" : ""}">${x.ch}<span class="t" data-b="${x.tone}" data-s="${sd[i]}"></span></span>`).join("");
+      const k = s6Sents.length;
+      sp.title = "點一下聽這一句";
+      sp.onclick = () => { if (s6State !== "running") s6Play(k, true); };
+      s6Sents.push({ el: sp, origIdx: offsets[pi] + si, plain: tk.map(x => x.ch).join("") });
+      pEl.appendChild(sp);
+    });
+    box.appendChild(pEl);
+  });
+  s6RenderTones(); s6RenderHistory();
+  if (typeof updatePager === "function") updatePager();
+}
+
+function s6Init() {
+  const fail = msg => {
+    document.getElementById("s6-text").innerHTML = `<p style="text-indent:0; font-family:var(--font-sans); font-size:1rem; color:var(--danger);">${msg}</p>`;
+  };
+  const sc = document.createElement("script");
+  sc.src = S6_BASE + "lessons.js";
+  sc.onerror = () => fail("課文載入失敗，請確認網路連線後重新整理頁面。");
+  sc.onload = () => {
+    let all = [];
+    try { all = LESSONS; } catch (e) { fail("課文資料格式有誤，請通知老師。"); return; }
+    s6Lessons = all.filter(l => S6_EXCERPTS[l.no]).map(l => ({ lesson: l, cfg: S6_EXCERPTS[l.no] }));
+    if (!s6Lessons.length) { fail("找不到第 4–6 課課文，請通知老師。"); return; }
+    const bar = document.getElementById("s6-filters"); bar.innerHTML = "";
+    s6Lessons.forEach((x, i) => {
+      const b = document.createElement("button");
+      b.className = "filter-btn"; b.dataset.filter = "L" + x.lesson.no;
+      b.textContent = `第${["一","二","三","四","五","六","七"][x.lesson.no - 1]}課：${x.lesson.title}（${s6Count(x.lesson, x.cfg)} 字）`;
+      b.onclick = () => s6Select(i);
+      bar.appendChild(b);
+    });
+    s6Select(0);
+  };
+  document.head.appendChild(sc);
+}
+
+document.getElementById("s6-start").onclick = () => {
+  s6StopDemo();
+  if (s6State === "running") { cancelAnimationFrame(s6Raf); s6State = "paused"; s6UpdateTimer(); return; }
+  if (s6State === "finished") { s6Elapsed = 0; s6Alarm = false; document.getElementById("s6-result").className = "s6-result"; }
+  s6State = "running"; s6Last = performance.now(); s6UpdateTimer();
+  s6Raf = requestAnimationFrame(s6Tick);
+};
+document.getElementById("s6-reset").onclick = s6ResetTimer;
+document.getElementById("s6-mode").onchange = e => { s6Target = +e.target.value; s6ResetTimer(); };
+document.getElementById("s6-finish").onclick = () => {
+  const cur = s6Lessons[s6Cur]; if (!cur) return;
+  cancelAnimationFrame(s6Raf); s6State = "finished";
+  const used = Math.max(1, Math.round(s6Elapsed / 1000));
+  const chars = s6Count(cur.lesson, cur.cfg);
+  const cpm = Math.round(chars / used * 60);
+  const ok = s6Target === 0 || used <= s6Target;
+  const r = document.getElementById("s6-result");
+  r.className = "s6-result show" + (ok ? "" : " overtime");
+  const msg = s6Target > 0
+    ? (ok ? `在目標 ${s6Fmt(s6Target)} 內完成（還剩 ${s6Fmt(s6Target - used)}）！` : `超出目標 ${s6Fmt(used - s6Target)}，多練一次會更順！`)
+    : "已完成本次朗讀！";
+  r.innerHTML = `<strong>本次成績：</strong>用時 <strong>${s6Fmt(used)}</strong>（${used} 秒），朗讀 ${chars} 字，語速約 <strong>${cpm} 字/分鐘</strong>。${msg}`;
+  const list = s6Records(cur.lesson.no), d = new Date();
+  list.unshift({ sec: used, cpm, ok, stamp: `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}` });
+  try { localStorage.setItem(s6Key(cur.lesson.no), JSON.stringify(list.slice(0, 10))); } catch (e) {}
+  s6RenderHistory(); s6UpdateTimer(); updateAllStats();
+};
+document.getElementById("s6-clear").onclick = () => {
+  const cur = s6Lessons[s6Cur]; if (!cur) return;
+  localStorage.removeItem(s6Key(cur.lesson.no)); s6RenderHistory(); updateAllStats();
+};
+document.getElementById("s6-demo").onclick = () => { if (s6Playing) s6StopDemo(); else { if (s6State === "running") return; s6Play(0, false); } };
+document.getElementById("s6-voice").onchange = () => { if (s6Playing) s6StopDemo(); };
+document.getElementById("s6-show").onchange = e => document.getElementById("s6-text").classList.toggle("hide-tones", !e.target.checked);
+document.getElementById("s6-sandhi").onchange = s6RenderTones;
+document.getElementById("s6-fs").oninput = e => document.getElementById("s6-text").style.setProperty("--s6fs", e.target.value + "px");
+window.addEventListener("pagehide", s6StopDemo);
+s6UpdateTimer();
+
 // ==================== INIT ====================
 loadState();
-const hashMatch = location.hash.match(/^#stage([1-5])$/);
+const hashMatch = location.hash.match(/^#stage([1-6])$/);
 goToStage(hashMatch ? Number(hashMatch[1]) : state.stage, false);
 renderStage1();
 renderStage2();
 renderStage3();
 renderStage4();
 renderStage5();
+s6Init();
 updateAllStats();
+updatePager();
 </script>
 </body>
 </html>
